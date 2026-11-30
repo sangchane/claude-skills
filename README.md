@@ -185,7 +185,7 @@ python tools/export.py codex --project <게임 저장소 경로>   # AGENTS.md�
 
 - 저장소가 바뀌면 `git pull` 후 같은 명령을 다시 돌린다. 같은 이름의 **다른** 스킬이 이미 있으면 덮어쓰지 않고 "건너뜀"이라고 알려 준다.
 - **Claude와 같은 맥락**: `export.py codex`가 Codex 훅(`~/.codex/hooks/dev-context.py`)도 건다 — 세션 시작에 NEXT 블록 + 그 프로젝트의 Claude 메모리 목록(`~/.claude/projects/<프로젝트>/memory/MEMORY.md`), 질문마다 그 프로젝트 `.claude/settings.json`의 UserPromptSubmit 훅 출력 + `graphify-out/graph.json`이 있으면 질문으로 `graphify query`한 노드. 훅 명령은 설치에 쓴 파이썬 절대 경로(윈도우 `python3`는 Store 바로가기). Codex는 바뀐 훅 명령을 **사용자가 승인해야** 돌린다 — 설치 뒤 Codex를 한 번 열고 `/hooks`에서 dev-context 두 줄을 신뢰한다(명령이 같으면 다시 안 묻는다).
-- **Claude가 Codex에 일을 나눌 때**(「코덱스한테 시켜·분담」): `python3 tools/codex_run.py --kind bulk|survey|build|judge|research -C <저장소> -o <결과> <지시문>`. 종류로 모델·reasoning effort를 고른다(빠른 모델 low · 주력 medium/high · 최상위 high/xhigh — 모델 이름은 `~/.codex/models_cache.json` 설명에서 찾아 새 모델이 나와도 그대로). 같은 맥락(NEXT 블록·볼트·그래프 노트)을 지시문 앞에 직접 붙여 훅 승인 전에도 간다. `--model`·`--effort`·`--dry-run`.
+- **Claude가 Codex에 일을 나눌 때**(「코덱스한테 시켜·분담」): `python3 tools/codex_run.py --kind bulk|survey|build|judge|research -C <저장소> -o <결과> <지시문>`. 종류로 모델·reasoning effort를 고른다(빠른 모델 low · 주력 medium/high · 최상위 high/xhigh — 모델 이름은 `~/.codex/models_cache.json` 설명에서 찾아 새 모델이 나와도 그대로). 같은 맥락(NEXT 블록·볼트·그래프 노트)을 지시문 앞에 직접 붙여 훅 승인 전에도 간다. `--model`·`--effort`·`--dry-run`. 긴 일은 `--resume-on-limit`(사용량 한도로 멈추면 한도 창이 새로 시작할 때까지 기다렸다가 앞 회차 보고를 붙여 남은 일부터 다시 맡김, 이미 도는 일 뒤에는 `--only-if-limited`). 쓰기 샌드박스를 쓸 때 `--add-dir <폴더>`·`--net`.
 - Claude Code와 다른 점: design·build는 Claude 전용 절차(superpowers·서브에이전트)가 많아 스킬로 보내지 않고,
   규칙의 등급별 단계(SPEC → 구현 → 검증 → 리뷰, L 신규는 설계 문서 먼저)를 에이전트가 직접 한다. guide와 reviewer·deep·quick 에이전트도 없다.
 - 대화형 세션의 모델·effort는 두 도구 모두 **사용자가** 바꾼다(Codex `/model`, Antigravity 모델 선택기의 사고 수준). Claude가 맡기는 `codex exec`는 위 실행기가 고른다. 모델 기본값으로 두고, 큰 작업(L)을 낮은 수준으로 하고 있을 때만 에이전트가 올리라고 한 줄로 권한다.
@@ -397,6 +397,8 @@ Godot 게임 UI 쪽은 1만★ 넘는 스킬이 없어(godot-mcp 5.6k, awesome-g
 Remote Control 세션에서는 `/plugin`이 막혀 있으므로 같은 PC의 터미널에서 `claude plugin marketplace add <repo>` → `claude plugin install <name>@<marketplace>`를 쓴다.
 
 ## 변경 이력
+
+**2026-11-30 — 1.20.2 Codex 긴 일 이어 하기 · 저장소 밖 폴더.** 사용자 「코덱스가 4시간동안이나 할 일이면 사용량이 10%미만이면 그 부분까지 하고 사용량이 다시 충전되면 다시 하도록」·「코덱스한테도 동일한 작업환경」. `tools/codex_run.py` 에 `--resume-on-limit`(Codex 가 남은 10% 이하에서 보고하고 멈추면, 걸린 한도 창이 모두 새로 시작할 때까지 기다린 뒤 앞 회차 보고를 붙여 남은 일부터 다시 맡김, 회차 상한 `--max-rounds` 6) · `--only-if-limited`(이미 도는 일 뒤에 붙여 한도로 멈췄을 때만 이어 함) · `--add-dir`·`--net`(쓰기 샌드박스에 저장소 밖 폴더·네트워크). 알게 된 것: 윈도 제한 토큰 샌드박스(`[windows] sandbox = "unelevated"`)는 저장소 밖 쓰기 폴더를 둘 이상 받지 못하고(「cannot enforce split writable root sets」) SQL 암호화 접속·`whoami` 가 실패한다 — 시험 환경·DB 가 필요한 일은 `sandbox_mode = "danger-full-access"` 로 돌렸다(사용자 선택). 시험: 한도 대기 계산(걸린 창만·이미 지난 창 무시) 자체 검사, `--only-if-limited` 는 한도가 아니면 돌리지 않고 끝.
 
 **2026-11-27 — 1.20.1 모든 플러그인의 옛 판 정리.** 사용자 「위험도 해결해서 스킬 업데이트해」. 1.20.0 끝 보고의 위험: dev 판 11개(1.9.5 ~ 1.20.0, 72MB)가 캐시에 쌓였다 — 1.19.0 정리 훅이 claude-mem 이름만 보았기 때문이다. `hooks/prune_claude_mem.py` 를 `hooks/prune_plugin_cache.py` 로 바꿨다: `installed_plugins.json` 의 모든 플러그인에서 쓰는 판 + 그 밖 가장 최근 판 1개(다시 시작하지 않은 세션용)만 남긴다. `plugins/cache/<마켓>/<플러그인>/<판>` 꼴만 지우고 그 밖 설치는 건드리지 않는다. 시험: `--test`(판 고르기 · 플러그인 둘 · 범위 둘 · cache 밖 설치). 실제로 미리 보기 뒤 돌려 dev 판 9개를 지웠다(72MB → 13MB, 남은 판 1.16.0 · 1.20.0).
 
