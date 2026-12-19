@@ -49,6 +49,25 @@ rtk --version && rtk gain          # 「command not found」가 아니라 절약
 </details>
 
 <details>
+<summary>도구 결과를 줄여 토큰을 아끼려면 Headroom (선택, 맥)</summary>
+
+[Headroom](https://github.com/headroomlabs-ai/headroom)(Apache-2.0)은 Claude Code 와 Anthropic 사이에 서는 로컬 중계(프록시)다. RTK 가 못 줄이는 Read·Grep·웹 결과와 긴 도구 출력을 줄인다. `cache` 방식은 새로 붙은 내용만 줄이고 앞부분은 한 글자도 바꾸지 않아 프롬프트 캐시가 그대로 맞는다(2026-09-30 「캐시와 충돌」로 뺐던 판단을 0.46 에서 다시 잼).
+
+잰 값(2026-12-19, 같은 읽기 과제를 직접·중계로 두 번씩, sonnet): 4번 모두 답이 같았다. 중계 쪽 비용은 $0.349·$0.302, 직접은 $0.337·$0.334. 4번 호출에서 20,624 토큰(10.2%)을 줄였다. 실제 세션에서는 Bash 출력이 이미 RTK 로 줄어 있어 줄어드는 몫이 작다(0.2~1%). 긴 Read·웹 결과가 많은 세션일수록 커진다.
+
+```bash
+uv tool install headroom-ai          # 또는 uv tool upgrade headroom-ai
+headroom install apply --preset persistent-service --providers manual --target claude --port 8797 --mode cache --no-telemetry
+headroom install status              # Healthy: yes 가 나와야 맞다
+```
+- 맥에서 `install apply` 가 「did not become ready after start」로 실패하면(0.46.0 에서 겪음): headroom 이 만든 launchd 작업이 배경 우선순위로 돌아 45초 안에 뜨지 못한 것이다. `~/Library/LaunchAgents/com.headroom.default.plist` 에 `<key>ProcessType</key><string>Interactive</string>` 를 넣고 `launchctl bootout gui/$(id -u)/com.headroom.default` 뒤 `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.headroom.default.plist`. 그러면 6초 안에 뜬다.
+- 그다음 `~/.claude/settings.json` 의 `env` 에 `"ANTHROPIC_BASE_URL": "http://127.0.0.1:8797"` 를 넣는다. 열려 있는 세션도 곧 중계를 탄다. `headroom doctor` 의 claude 줄이 pass 면 맞다.
+- 주의: 중계가 꺼져 있으면 Claude Code 가 답을 못 받는다. launchd `KeepAlive` 가 되살리지만, 안 되면 settings.json 의 그 줄을 지운다.
+- 절약량 `headroom savings`, 줄인 원문은 Claude 가 `headroom_retrieve` 로 다시 꺼낸다.
+- 끄려면 `headroom install remove` 뒤 settings.json 의 `ANTHROPIC_BASE_URL` 줄을 지운다.
+</details>
+
+<details>
 <summary>새 서비스 설계를 자주 한다면 (선택)</summary>
 
 설계 도구 상자 ecc를 설치하고, 무거우니 평소엔 꺼 둔다. 설계하는 프로젝트에서만 켠다.
@@ -379,8 +398,8 @@ python3 -I tools/ste_measure.py            # 정비 문체 준수율을 주마�
 5. **겹침**: `--unassigned`와 라우팅 표를 보고 이미 같은 역할을 하는 스킬이 있으면 둘 중 하나만 남긴다.
 6. **컨텍스트 비용**: description이 항상 로드된다. 플러그인 하나가 수십 개 스킬을 들여오면 `--catalog`로 토큰 추정치를 보고 결정.
 
-검토 후 넣지 않음(2026-09-30, 팁 영상 5편): OmniRoute(다른 모델로 우회 — Opus 유지 원칙과 충돌, 코드가 제3자 게이트웨이를 거침), Headroom(프롬프트를 압축하는 프록시 — 프롬프트 캐시와 충돌),
-task-observer·프로젝트 맵류(NEXT.md·auto memory와 겹침), claude-code-setup(공식이지만 `/dev:setup`·`/dev:guide`와 겹침), ECC 호출법(이미 design이 L 설계 때 직접 부름).
+검토 후 넣지 않음(2026-09-30, 팁 영상 5편): OmniRoute(다른 모델로 우회 — Opus 유지 원칙과 충돌, 코드가 제3자 게이트웨이를 거침), Headroom(프롬프트를 압축하는 프록시 — 프롬프트 캐시와 충돌. 2026-12-19 0.46 의 `cache` 방식으로 다시 재서 넣음 — 1절 「Headroom」),
+task-observer·프로젝트 맵류(NEXT.md·auto memory와 겹침. 2026-12-19 다시 봄: rebelytics/one-skill-to-rule-them-all ★4.2k·CC BY 4.0 이라 1·3항 미달, ECC continuous-learning·auto memory 와 같은 일), claude-code-setup(공식이지만 `/dev:setup`·`/dev:guide`와 겹침), ECC 호출법(이미 design이 L 설계 때 직접 부름).
 넣은 것: 절대 규칙은 훅·deny로(setup), 읽기 명령 허용 목록(setup), `/clear`·`/rewind`를 알맞은 때 권하기(규칙), `/doctor prompt-audit` 정기 점검(README).
 
 UI 후보(2026-09-30 조사, 미설치 — 웹·모바일 웹 프로젝트에서 한 번 켜 보고 비교 후 결정):
@@ -397,6 +416,8 @@ Godot 게임 UI 쪽은 1만★ 넘는 스킬이 없어(godot-mcp 5.6k, awesome-g
 Remote Control 세션에서는 `/plugin`이 막혀 있으므로 같은 PC의 터미널에서 `claude plugin marketplace add <repo>` → `claude plugin install <name>@<marketplace>`를 쓴다.
 
 ## 변경 이력
+
+**2026-12-19 — 1.20.3 Headroom 안내.** 사용자 「Task observer, headroom 스킬 … 효과가 있을지 확인해서 있다면 적용하고」. Headroom 0.46 `cache` 방식을 같은 과제 직접·중계 두 번씩으로 재 보니 답은 같고 호출당 10.2% 를 줄였다 — 1절에 설치 안내(맥 launchd 우선순위 고침 포함)를 넣고 「넣지 않음」 줄을 고쳤다. task-observer 는 흡수 기준 1·3항(★·라이선스)에 못 미치고 기존 학습 기능과 겹쳐 넣지 않았다.
 
 **2026-11-30 — 1.20.2 Codex 긴 일 이어 하기 · 저장소 밖 폴더.** 사용자 「코덱스가 4시간동안이나 할 일이면 사용량이 10%미만이면 그 부분까지 하고 사용량이 다시 충전되면 다시 하도록」·「코덱스한테도 동일한 작업환경」. `tools/codex_run.py` 에 `--resume-on-limit`(Codex 가 남은 10% 이하에서 보고하고 멈추면, 걸린 한도 창이 모두 새로 시작할 때까지 기다린 뒤 앞 회차 보고를 붙여 남은 일부터 다시 맡김, 회차 상한 `--max-rounds` 6) · `--only-if-limited`(이미 도는 일 뒤에 붙여 한도로 멈췄을 때만 이어 함) · `--add-dir`·`--net`(쓰기 샌드박스에 저장소 밖 폴더·네트워크). 알게 된 것: 윈도 제한 토큰 샌드박스(`[windows] sandbox = "unelevated"`)는 저장소 밖 쓰기 폴더를 둘 이상 받지 못하고(「cannot enforce split writable root sets」) SQL 암호화 접속·`whoami` 가 실패한다 — 시험 환경·DB 가 필요한 일은 `sandbox_mode = "danger-full-access"` 로 돌렸다(사용자 선택). 시험: 한도 대기 계산(걸린 창만·이미 지난 창 무시) 자체 검사, `--only-if-limited` 는 한도가 아니면 돌리지 않고 끝.
 
