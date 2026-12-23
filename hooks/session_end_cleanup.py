@@ -109,6 +109,7 @@ def main():
 
 
 def test():
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # GitHub Windows 는 cp1252 라 한글 출력에서 멈춘다
     with tempfile.TemporaryDirectory() as t:
         t = Path(t)
         (t / "claude" / "h1" / "abc-1" / "scratchpad").mkdir(parents=True)
