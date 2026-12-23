@@ -13,7 +13,7 @@ description: |
   화면 글·숫자가 내용을 이해한 것처럼 읽히는지 보는 의미 패스, 구현 전 Chrome modern-web-guidance 검색도 맡는다.
   MengTo/Skills의 design-taste-frontend를 이식·일반화. dev:build의 BUILD·REVIEW가 참조.
 metadata:
-  version: "0.10.0"
+  version: "0.10.1"
   updated: "2026-12-23"
 ---
 
@@ -60,7 +60,7 @@ metadata:
      그 파일의 "프로젝트에 맞게 고치기" 4단계(브랜드 지우기·한글 서체·토큰 옮기기·데이터 화면 보정)를 거친다.
      사용자가 사이트를 지정하면 그것을 쓴다. 고른 것은 한 줄로 알린다. 묻는 것은 정말 애매할 때만, dial 질문과 한 번에.
 3. 우선순위: 기능 하드룰(레이아웃·숫자 정렬·빈/로딩/에러 상태·퍼지 안전·성능·폰 가로 스크롤) > DESIGN.md > `references/tokens.md`.
-   색·서체 취향 하드룰(세리프·순수 검정·글로우)이 DESIGN.md와 부딪히면 DESIGN.md를 따른다. 단, 데이터 표·지표 숫자 영역은 산세리프와 모노를 지킨다.
+   색·서체 취향 하드룰(세리프·순수 검정·글로우)이 DESIGN.md와 부딪히면 DESIGN.md를 따른다. 단, 데이터 표·지표 숫자 영역은 산세리프와 `tabular-nums`를 지킨다(모노는 ID·코드·좌표에만).
 
 ### 화면 패턴과 레퍼런스 (DESIGN.md 다음, 화면마다)
 
@@ -247,6 +247,7 @@ ui-check: <폭별 결과, 넘긴 경고와 이유>
 ## 6. dev:build와 통합
 
 - **BUILD(5)**: 프론트 구현 시 이 스킬의 dial·프로파일·하드룰을 적용해 코드를 쓴다.
+  새 화면·「다시 디자인」이면 규칙만 지킨 단순한 첫 안에서 멈추지 않고 위계·간격·메인 차트·모먼트·상태 화면을 다듬는다(Opus 5.6은 따로 요청하지 않으면 화면을 단순하게 끝낸다 — `references/official-guides.md` S13). 장식·카드·모션을 늘리라는 뜻이 아니다.
   표·접기·툴팁·드롭다운·모달·고정 머리·폼처럼 플랫폼 기능이 있는 부품은 코드를 쓰기 직전에 Chrome **modern-web-guidance**(Apache-2.0, GoogleChrome/modern-web-guidance — 학습 데이터의 낡은 패턴 대신 최신 HTML·CSS·Baseline 호환)로 찾는다:
   `npx -y modern-web-guidance@latest search "<2~5단어 영어, 부품 이름>"` → `retrieve "<id>"`(윈도우는 `npx.cmd`). 프레임워크·도메인 낱말은 검색어에 넣지 않는다.
   데이터 화면에서 자주 쓰는 id: `responsive-table` · `sortable-table` · `single-line-overflow` · `search-hidden-content`(접은 근거도 페이지 찾기) · `accordion` · `interest-triggered-tooltips`·`position-aware-tooltips`(용어 한 줄 정의) · `hovercard`(핀·행 미리보기) · `viewport-aware-dropdowns`(필터) · `state-aware-sticky-headers` · `size-aware-styling`(같은 카드를 패널·상세에 다르게) · `scrollability-affordance-hints` · `defer-rendering-heavy-content`(긴 목록·INP).

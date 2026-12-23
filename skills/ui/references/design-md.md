@@ -31,7 +31,7 @@ curl -fsSL https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/de
 1. **브랜드를 지운다.** 로고, 브랜드 이름, 브랜드 전용 서체 이름(LamboType, SoDoSans 등)을 빼고, 문서의 "Font Substitutes"나 비슷한 공개 서체로 바꾼다.
    남의 정체성을 그대로 베끼면 공개 서비스에서 문제가 된다. 가져오는 것은 색 체계·간격·위계·컴포넌트 문법이다.
 2. **한글을 붙인다.** DESIGN.md 서체는 라틴 전용이다. 한글은 `Pretendard`(산세리프)나 `Noto Sans KR`과 짝짓고, 라틴 서체는 영문·숫자에만 쓴다.
-   숫자 정렬(`tabular-nums` 또는 모노)은 하드룰대로 유지한다.
+   숫자 정렬(`tabular-nums`, 모노는 ID·코드·좌표에만)은 하드룰대로 유지한다.
 3. **테마를 토큰으로 옮긴다.** YAML 색을 CSS 변수(`--color-*`)나 Tailwind 테마로 옮긴다. 라이트·다크가 둘 다 필요하면, 문서에 없는 쪽은 같은 역할 이름으로 만든다
    (canvas·surface 단계·ink 단계·hairline·primary·semantic).
 4. **데이터 화면 보정.** 대부분 마케팅 페이지에서 뽑은 문서라 큰 디스플레이 서체와 여백이 기본이다. 관제·대시보드(DENSITY ≥ 8)에서는 색·선·반경·컴포넌트 문법만 가져오고,

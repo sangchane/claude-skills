@@ -10,8 +10,8 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 disable-model-invocation: true
 argument-hint: "[--tools antigravity,cursor]"
 metadata:
-  version: "2.1.0"
-  updated: "2026-09-29"
+  version: "2.1.1"
+  updated: "2026-12-23"
 ---
 
 # setup — 프로젝트 준비 (처음 한 번)
@@ -42,7 +42,7 @@ metadata:
 └─ <scope>/CLAUDE.md              온디맨드(그 폴더 만질 때만)
 ```
 
-## 절차 (5 페이즈 — 순서대로, 각 끝에 사용자 확인)
+## 절차 (5 페이즈 — 순서대로. 각 페이즈에 적힌 질문·확인·승인에서만 멈추고 나머지는 이어서 진행)
 
 ### 1. SCAN — 현황 파악
 - 사용자에게 한 번만 묻는다: "이 프로젝트에서 **절대** 하면 안 되는 것이 있나요? (예: `.env` 수정, 마이그레이션 파일 수정, main에 직접 push)". 없으면 넘어간다.

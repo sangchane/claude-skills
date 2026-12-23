@@ -212,3 +212,12 @@ rules.md 판별 크기(글자 / 바이트): 1.8.1 5,214 / 10,848 · 1.9.8 7,185 
 사실(FM2012 이식, Rust 워크스페이스 60바퀴): 크레이트는 규칙 둘뿐. 실행 파일이 세계 고리 칸(`squads` · `nation`)을 바로 읽음. 설정 검사 없음(팀 30 개를 넣으면 경기가 남은 채 끝남). 같은 씨앗 시험 없음. 인자 오류는 `panic`. `cargo clippy` · `cargo fmt` 는 설치 안 됨, 게이트는 `cargo test` 만.
 원인: ① `engineering-baseline.md` 「서버·DB가 없는 정적 도구면 해당 없음 + 사유」 — 시뮬레이션 코어가 이 줄로 표 전체를 건너뜀 ② build 공통 5 가 「SPEC마다」만 대조 — 바퀴·차수로 도는 이식 일에는 SPEC 이 없어 한 번도 안 돎 ③ 바닥선 16(품질 도구)이 「도구가 실제로 도는가」를 안 봄.
 반영: 바닥선 「서버 없는 코어」 18~22(서비스 층 · 결정성 · 바깥 값으로 죽지 않음 · 배포 대상 빌드 · 성능 예산 · 저장 판 번호) · 해당 없음은 6·7·11~14 만 · 16 에 「설치 안 됨도 실패」 · build 공통 5 에 SPEC 없는 바퀴의 시작 점검 · game-port 1절에 첫 워크스페이스 층 나누기. 프로젝트 쪽은 같은 날 `sim-service` 크레이트 · fmt · clippy 0 · 결정성 시험으로 고침.
+
+## 2026-12-23 Opus 5.6 · Fable 5.2 지침 (0.12.2 · 플러그인 1.22.0)
+사용자 원문: 「opus 5.6 으로 업데이트 됐는데 지금 검색기능 만든걸로 검색해서 스킬도 최적화 해서 업데이트하자」.
+읽은 것: 번들 claude-api 스킬 2.1.357 `shared/model-migration.md`(5.6 · 5.5 · 5 · Fable 5.2 절) · `prompt-audit.md` · https://claude.dev/blog/getting-the-most-out-of-opus-5-6 (2026-12-21) · platform.claude.com 「Prompting Claude Opus 5.6」 · code.claude.com model-config · prompt-caching · 유튜브 영상 7개(1개는 자막 없음).
+기준: 규칙을 바꾸는 근거는 공식 문서만. 영상에만 있는 말은 넣지 않았다. 사용자가 날짜와 함께 말한 규칙은 약하게 하지 않았다.
+점검: 고칠 곳 38개를 찾고 따로 검토해 1개를 버렸다(설계 템플릿에 「많이 읽지 마라」 더하기 — 이 저장소에서 본 적 없는 문제).
+Fable 5.2 기본 effort: API 는 `high`, Claude Code 는 `medium`(model-config 779행). 두 값이 다르다.
+비교(`claude -p`, Opus 5.6, `medium`, 파일 4개짜리 저장소, 버그 하나, 3번씩): 옛 지침 opus-5-5.md 와 새 지침 opus-5-6.md 모두 3/3 고침, 바뀐 파일 같은 2개. 시험 실행 횟수 2·1·1 대 1·1·2, 출력 토큰 평균 1,068 대 1,168. 차이 없음 — 작은 과제라 확인량 문구의 효과는 드러나지 않는다. 첫 비교는 버렸다(PowerShell 을 허용하지 않아 새 지침 쪽 시험이 막힘).
+아직 안 한 것: 긴 과제에서 비교, design `effort: high` 를 `medium` 과 비교.

@@ -14,17 +14,17 @@
 
 ## 등급표
 
-가격·모델 id는 Anthropic 가격 페이지와 Claude Code 모델 설정 문서에서 확인했다(2026-09-29). 변동 수치이므로 갱신 시 다시 확인한다.
+가격·모델 id는 Anthropic 가격 페이지와 Claude Code 모델 설정 문서에서 확인했고(2026-09-29), 2026-12-23에 Claude Code 번들 claude-api 스킬 2.1.357의 모델 표로 갱신했다. 변동 수치이므로 갱신 시 다시 확인한다.
 
-| 등급(별칭) | 모델 id (확인 2026-09-29) | 입력 / 출력 $ per 1M tok | 기본 effort | 이 파이프라인에서 맡기는 일 |
+| 등급(별칭) | 모델 id (확인 2026-12-23) | 입력 / 출력 $ per 1M tok | 기본 effort | 이 파이프라인에서 맡기는 일 |
 |---|---|---|---|---|
-| `haiku` | `claude-haiku-4-5` | 1 / 5 | — (xhigh·max 미지원) | 판단이 없는 정형 작업 — 형식 변환, 목록 채우기 |
-| `sonnet` | `claude-sonnet-5` | 2 / 10 | high | 근거 수집·긴 원문 읽기·템플릿 충실도가 높은 초안 |
-| `opus` | `claude-opus-5-5` | 4 / 20 | medium | 설계 판단·트레이드오프·적대적 검토. eval judge(생성과 다른 모델) |
-| `fable` | `claude-fable-5-1` | 10 / 50 | high | 최상위 등급. 세션이 Fable이면 GATE·독립 검토도 이 등급 |
+| `haiku` | `claude-haiku-5-5` | 0.1 / 0.5 (프롬프트 10만 토큰까지, 넘으면 0.5 / 2.5) | medium (low~max 지원) | 판단이 없는 정형 작업 — 형식 변환, 목록 채우기 |
+| `sonnet` | `claude-sonnet-5-6` | 2 / 10 | medium | 근거 수집·긴 원문 읽기·템플릿 충실도가 높은 초안 |
+| `opus` | `claude-opus-5-6` | 4 / 20 | medium | 설계 판단·트레이드오프·적대적 검토. eval judge(생성과 다른 모델) |
+| `fable` | `claude-fable-5-2` | 8 / 40 | medium (API는 high) | 최상위 등급. 세션이 Fable이면 GATE·독립 검토도 이 등급 |
 | (세션 모델) | 사용자가 고른 것 | — | 세션 설정 | 기본값. 위임하지 않는 단계 전부 |
 
-Opus 5.5 `medium`은 Opus 5 `high`와 같거나 낫다("Prompting Claude Opus 5.5"). 이 스킬의 `effort: high`는 Opus 5.5 세션에서 기본보다 한 단계 높다.
+같은 이름의 단계라도 생각하는 양은 모델마다 다르다. Opus 5.6은 기본 `medium`에서 시작하고 Opus 5.5에서 맞춘 단계를 그대로 옮기지 않는다("Migrating to Claude Opus 5.6"). 이 스킬의 `effort: high`는 Opus 5.6 세션에서 기본보다 한 단계 높다.
 
 ## 라우팅 표
 
@@ -56,10 +56,10 @@ Opus 5.5 `medium`은 Opus 5 `high`와 같거나 낫다("Prompting Claude Opus 5.
    조사·초안 위임(sonnet)은 `medium`, 기계적 작업(haiku)은 `low`. Agent 도구 호출로는 effort를 못 바꾸므로 에이전트 정의 파일의
    `effort:`로 준다(dev:reviewer = high). 서브에이전트 컨텍스트 상한은 20만 토큰(2026-09-09 실측) — 긴 조사는 결과를 파일로 받는다.
 6. 프롬프트 캐시는 모델 단위로 분리된다. 등급을 자주 바꾸면 캐시를 버린다 — 등급이 바뀌는 지점은
-   위 표의 세 곳(A1 조사, A4 검토, GATE)뿐이며 단계마다 바꾸지 않는다. effort 변경은 Opus 5.5·Fable 5.1에서 캐시를 유지한다.
+   위 표의 세 곳(A1 조사, A4 검토, GATE)뿐이며 단계마다 바꾸지 않는다. effort 변경은 Opus 5.5 이상·Sonnet 5.5 이상·Haiku 5.5·Fable 5.1 이상에서 캐시를 유지한다(Claude Code prompt-caching 문서, 확인 2026-12-23).
 7. "가장 싼 모델"이 아니라 **완료된 작업당 비용**으로 판단한다. 재작업이 생기면 싼 게 아니다.
    근거: Anthropic 비용 최적화 지침 — 다중 모델 캐스케이드 전에 "최상위 모델 + 낮은 effort"를 먼저 재라,
-   최신 모델의 낮은 effort가 이전 세대 높은 effort와 같거나 낫다 ("Prompting Claude Opus 5.5"). effort는 규칙 5처럼 에이전트 정의 파일로 준다.
+   최신 모델의 낮은 effort가 이전 세대 높은 effort와 같거나 나은 경우가 있다 (Opus 5.5 `medium` ≥ Opus 5 `high` — "Prompting Claude Opus 5.5"). 판이 바뀌면 단계의 뜻이 달라지므로 다시 잰다. effort는 규칙 5처럼 에이전트 정의 파일로 준다.
 8. 위임한 산출물은 **메인이 정합 검사**(FR-ID·SC-ID·에러 slug·정책 숫자·상태값)를 하고 나서 저장한다.
 
 ## 핸드오프 모델 힌트 (08 → dev:build)

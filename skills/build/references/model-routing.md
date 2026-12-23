@@ -2,7 +2,7 @@
 
 "구현 기능에 맞는 모델"을 고르는 정적 표. 스킬 프론트매터 `model:`은 턴 전체를 바꾸는 거친 수단이라 쓰지 않고, **tasks.md의 작업을 서브에이전트에
 위임할 때 `model` 파라미터**(Claude Code Agent 도구: `haiku` · `sonnet` · `opus` · `fable`)로 고른다.
-등급표·가격·근거는 `skills/design/references/model-routing.md`와 같다(확인 2026-09-29, Anthropic 가격·모델 문서).
+등급표·가격·근거는 `skills/design/references/model-routing.md`와 같다(확인 2026-12-23, Anthropic 가격·모델 문서).
 
 이 파일의 "등급"은 **모델 등급**(haiku < sonnet < opus < fable)이다. 작업 규모 S·M·L과는 다르다.
 
@@ -44,10 +44,10 @@
 4. **승급 규칙.** 위임한 작업이 VERIFY에서 2회 실패하면 한 등급 올려 재시도. 그래도 실패하면 모델 탓이 아니라
    명세 탓이다 — SPEC으로 되돌아간다.
 5. **캐시.** 프롬프트 캐시는 모델 단위다. 같은 등급 작업을 묶어서 연속 위임하고, 작업마다 등급을 번갈아 바꾸지 않는다.
-   effort 변경은 Opus 5.5·Fable 5.1에서 캐시를 유지한다(Claude Code prompt-caching 문서).
+   effort 변경은 Opus 5.5 이상·Sonnet 5.5 이상·Haiku 5.5·Fable 5.1 이상에서 캐시를 유지한다(Claude Code prompt-caching 문서, 확인 2026-12-23).
 6. **완료된 작업당 비용**으로 판단한다. 싼 모델이 재작업을 만들면 싼 게 아니다.
    근거: Anthropic 비용 최적화 지침 — 캐스케이드 전에 "최상위 모델 + 낮은 effort"를 먼저 재라, 최신 모델의 낮은 effort가
-   이전 세대 높은 effort와 같거나 낫다 (Opus 5.5 `medium` ≥ Opus 5 `high`, `low`도 근접 — "Prompting Claude Opus 5.5").
+   이전 세대 높은 effort와 같거나 낫다 (Opus 5.5 `medium` ≥ Opus 5 `high`, `low`도 근접 — "Prompting Claude Opus 5.5"). Opus 5.6은 같은 이름의 단계도 생각하는 양이 다르므로 이 비교를 옮기지 않고 `medium`부터 다시 잰다.
    서브에이전트 effort는 Agent 호출로는 못 주고 에이전트 정의 파일의 `effort:`로 준다(`agents/deep.md`(dev:deep) high, `agents/quick.md`(dev:quick) low, `agents/reviewer.md`(dev:reviewer) high).
 7. **기록.** decision-log 스킬 사용 줄에 모델을 병기한다: `[5 BUILD] FR-003 (opus 서브에이전트) — …`.
 

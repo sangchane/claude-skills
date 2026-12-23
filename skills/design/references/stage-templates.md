@@ -58,11 +58,11 @@ Zalando·Gherkin·SRE)와 매핑 상세는 `evidence.md`.
 
 ## A2. INTERROGATE — `02-blindspot-register.md`
 
-`references/blindspot-checklists.md`를 읽고 3패스 실행. register 형식:
+`references/blindspot-checklists.md`를 읽고 4패스 실행. register 형식:
 
 ```
 # 블라인드스팟 레지스터 — {{서비스}}
-스캔: 공통 11축 + STRIDE 6범주 + 프로파일 {{P#}} ({{N}}항목)
+스캔: 공통 12축 + STRIDE 6범주 + 프로파일 {{P#}} ({{N}}항목)
 
 | 축/항목 | 상태 | 처리 | 근거·출처 |
 |---|---|---|---|

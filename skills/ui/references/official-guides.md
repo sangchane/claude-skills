@@ -1,7 +1,7 @@
 # Anthropic 공식 프론트엔드·디자인 권장 — 규칙 목록과 dev:ui 대조표
 
 확인일 2026-10-08. 모든 인용은 그날 WebFetch/curl로 원문을 읽은 것이다. 읽지 못한 것은 "미확인"으로 적었다.
-dev:ui의 **dial·프로파일·하드룰·DESIGN.md 체계는 그대로 두고**, 아래 "반영 제안"만 SKILL.md·tokens.md·anti-slop 표에 옮기면 된다.
+dev:ui의 **dial·프로파일·하드룰·DESIGN.md 체계는 그대로 두고**, 2절 표의 "상태"와 "반영 제안"은 2026-10-08 당시 기록이다. 상당수는 이미 SKILL.md·tokens.md·motion.md에 반영됐으므로, 규칙을 바꿀 때는 지금 파일과 먼저 대조하고 없는 것만 옮긴다.
 
 ## 0. 출처 (읽은 것 / 못 읽은 것)
 
@@ -19,6 +19,7 @@ dev:ui의 **dial·프로파일·하드룰·DESIGN.md 체계는 그대로 두고*
 | S10 | Claude Design 시작하기 https://support.claude.com/en/articles/14604416-get-started-with-claude-design | 읽음 | 2026-04-17 공개(검색 요약), Pro·Max·Team·Enterprise 베타 |
 | S11 | Claude Design 디자인 시스템 설정 https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design | 읽음 | 디자인 시스템 = 색·서체·컴포넌트·레이아웃. **모션 항목 없음** |
 | S12 | 아티팩트 전용 공식 디자인 가이드 | **미확인** — 공개 문서를 못 찾음. S7이 "Claude Design"을 가리킬 뿐 | |
+| S13 | "Prompting Claude Opus 5.6" https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6 | 읽음(2026-12-23) | "Ask for more polished visual work" 절 — "keeps its work simple unless you ask for more". 요청 메시지에 "Make visuals look better." 한 줄을 넣으면 대부분 나아지고(특히 일러스트·그래픽) 출력 토큰은 약 15~40% 늘며 시간도 꽤 더 걸린다. 5.5에서 쓰던 프롬프트는 유지하라고 하므로 S4의 "피할 패턴을 이름으로"는 그대로 쓴다 |
 
 ## 1. 공식 권장 — 규칙 목록 (O1~O30)
 
@@ -112,7 +113,7 @@ S1(cookbook)은 그라디언트·패턴 배경을 권하지만 더 최신인 S3�
 대상이 다르다. 공식은 라이트 화면에서 **잉크(글자)색**으로 반사적으로 #111을 쓰는 버릇을 지적하고, dev:ui는 **다크 캔버스**의 눈 피로를 말한다. 유지하되 보강: "다크 캔버스는 Zinc-950 계열(유지). 라이트 화면 잉크는 DESIGN.md의 ink 토큰 — #111·#0B0B0B를 기본값처럼 쓰지 않는다."
 
 **C6. 세리프 — 공식 Editorial 군(Playfair·Fraunces) 권장 vs dev:ui "데이터 화면 세리프 금지".**
-공식 자신이 세리프·크림이 대시보드·엔터프라이즈에 안 맞는다고 했다(S5). dev:ui 현행대로: 랜딩·에디토리얼만 세리프, 데이터 표·지표는 산세리프+모노. 변경 없음.
+공식 자신이 세리프·크림이 대시보드·엔터프라이즈에 안 맞는다고 했다(S5). dev:ui 현행대로: 랜딩·에디토리얼만 세리프, 데이터 표·지표는 산세리프+`tabular-nums`(모노는 ID·코드·좌표에만, C4의 2026-10-14 개정).
 
 ## 4. 그대로 옮겨 써도 되는 것 (라이선스)
 

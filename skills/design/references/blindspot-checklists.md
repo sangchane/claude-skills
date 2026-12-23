@@ -6,7 +6,7 @@
 
 ## 사용법 (4패스)
 
-1. **기본 스캔**: 아래 공통 10축을 전부 스캔해 축별 `Clear / Partial / Missing` 마킹.
+1. **기본 스캔**: 아래 공통 12축을 전부 스캔해 축별 `Clear / Partial / Missing` 마킹.
 2. **도메인 프로파일 로드**: SEED에서 감지한 서비스 유형의 프로파일을 적용(복합 서비스는 합집합).
    프로파일의 각 항목을 같은 방식으로 마킹.
 3. **분류**: Partial/Missing 항목을 둘 중 하나로 처리해 `02-blindspot-register.md`에 전수 기록:
@@ -172,5 +172,5 @@ spec-kit /clarify의 9카테고리 이식 + 비용 축 추가(근거: Well-Archi
 
 1. RECON 결과에서 그 도메인의 "반복 검증된 함정" 소스를 찾는다 (Well-Architected에 해당 Lens가
    있는지 먼저 확인 — ML·Analytics·Serverless·HPC·SAP·스트리밍·게임·금융 Lens 실존).
-2. 공통 10축 + STRIDE는 그대로 적용하고, 도메인 고유 항목을 임시 프로파일로 작성해 register에 남긴다.
+2. 공통 12축 + STRIDE는 그대로 적용하고, 도메인 고유 항목을 임시 프로파일로 작성해 register에 남긴다.
 3. 같은 도메인을 2회 이상 만나면 임시 프로파일을 이 파일에 승격(append)한다.
