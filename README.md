@@ -411,11 +411,20 @@ UI 후보(2026-09-30 조사, 미설치 — 웹·모바일 웹 프로젝트에서
 시험 결과(2026-09-30, 모바일 필라테스 예약 랜딩 1회): ui-ux-pro-max가 dev:ui보다 낫지 않았고(폰에서 가로 18px 밀림 버그, 날짜 선택이 고정 바에 가림), 스킬 7개·30MB라 연결하지 않음. 대신 ui Pre-Flight에 폰 스크린샷·가로 스크롤 확인을 추가.
 Godot 게임 UI 쪽은 1만★ 넘는 스킬이 없어(godot-mcp 5.6k, awesome-gamedev-agent-skills 1.2k, GodotPrompter 370) ui 스킬 7절로 직접 만들었다.
 
+검토 후 넣지 않음(2026-12-23, `_choosit` 109개에 나온 저장소 — ★·push·라이선스는 당일 GitHub API):
+`emilkowalski/skills`(67.5k★ MIT — 스킬 23개가 한꺼번에 들어오고 모션은 `motion.md` 와 겹침. `break-ui` 요령만 ui 로 옮김),
+`mvanhorn/last30days-skill`(86.9k★ MIT — 인스타·틱톡 전체 조사는 유료 키, X 는 로그인이나 키가 필요하고 매 답 끝에 도는 Stop 훅을 단다),
+`blader/humanizer`(83.7k★ MIT — 영어용) · `epoko77-ai/im-not-ai`(7.2k★ — 한국어용이지만 1항 미달), `vercel-labs/agent-browser`(56.7k★ — Playwright·Chrome 도구와 겹침),
+`JuliusBrussee/caveman`·`ayghri/i-have-adhd`(짧게 답하기 — 「정비 문체」와 겹침).
+후보(미설치): `cloudflare/security-audit-skill`(89.7k★ MIT, push 12-17 — 저장소 **전체** 보안 점검. 변경 하나는 `/security-review` 가 이미 맡는다). README 측정으로 전체 점검 한 번에 17~51달러·1~2.5시간, 일회용 컨테이너 권장. 4항(우리 PC 스모크)을 아직 못 했다 — 돈·로그인 저장소를 내보내기 전에 컨테이너에서 한 번 재고 정한다.
+
 흡수 완료: `ponytail`(121k★, 2026-09-04), `superpowers`(281k★, 2026-09-07 — 구현 단계 엔진으로 배선). 후보(미설치): `skill-creator`(공식 마켓, 스킬 평가 도구).
 플러그인 사이 경계(누가 설계하고 누가 구현하나)는 dev 규칙(`rules.md`)에 사용자 지시로 둔다 — superpowers가 "사용자 지시 > 스킬"이라 명시하기 때문. 플러그인을 설치하면 같이 들어온다.
 Remote Control 세션에서는 `/plugin`이 막혀 있으므로 같은 PC의 터미널에서 `claude plugin marketplace add <repo>` → `claude plugin install <name>@<marketplace>`를 쓴다.
 
 ## 변경 이력
+
+**2026-12-23 — 1.21.0 화면을 나쁜 데이터로 깨 보기 · 쇼핑·결제·권한 패턴.** 사용자 「정리 끝나면 쓸만한 스킬 골라서 sangchane dev에 적용해」(인스타 `leem0gi` 27개 · `_choosit` 109개를 정리한 뒤). ui 0.10.0: `references/worst-data.md`(emilkowalski/skills `break-ui` 를 줄이고 한국어 값을 새로 씀) · `patterns/commerce-checkout.md`(Baymard·web.dev·Android 원문 확인, 확인 못 한 것은 「의견」·「미확인」) · AI 티 표 두 줄. 시험: 같은 목록 화면이 견본 데이터로는 `ui-check` 통과, 나쁜 데이터로는 320 폭 가로 스크롤 실패. 사진에서는 `ui-check` 가 놓친 고장 둘(찌그러진 사진·배지, 고친 뒤 세로로 늘어선 이름)을 찾아 고장 표에 넣었다. 외부 플러그인은 새로 설치하지 않았다(위 「검토 후 넣지 않음」 2026-12-23).
 
 **2026-12-19 — 1.20.3 Headroom 안내.** 사용자 「Task observer, headroom 스킬 … 효과가 있을지 확인해서 있다면 적용하고」. Headroom 0.46 `cache` 방식을 같은 과제 직접·중계 두 번씩으로 재 보니 답은 같고 호출당 10.2% 를 줄였다 — 1절에 설치 안내(맥 launchd 우선순위 고침 포함)를 넣고 「넣지 않음」 줄을 고쳤다. task-observer 는 흡수 기준 1·3항(★·라이선스)에 못 미치고 기존 학습 기능과 겹쳐 넣지 않았다.
 

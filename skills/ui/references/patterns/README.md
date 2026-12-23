@@ -26,6 +26,7 @@
 | 차트 범례·지도 범례·기준선 주석·핀 라벨 | `legend-annotation.md` | `verdict-score-report.md` |
 | 배너·토스트·인라인 알림·상태 배지·카운트 | `notification-badge.md` | `states.md` |
 | 폰에서 표·차트·지도 접기, 바텀시트, 터치 크기 | `mobile-adaptation.md` | 해당 화면 파일 |
+| 상품 목록·장바구니·주문서·요금제, 알림·위치 권한 요청 | `commerce-checkout.md` | `forms.md`, `states.md`, `../worst-data.md` |
 | 출처 모음(전 파일 공통 URL·라이선스) | `sources.md` | — |
 
 ## 이 카탈로그가 막아야 하는 것 (실제 사용자 지적, 2026-10-08 부동산 판정 앱)

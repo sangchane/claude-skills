@@ -13,8 +13,8 @@ description: |
   화면 글·숫자가 내용을 이해한 것처럼 읽히는지 보는 의미 패스, 구현 전 Chrome modern-web-guidance 검색도 맡는다.
   MengTo/Skills의 design-taste-frontend를 이식·일반화. dev:build의 BUILD·REVIEW가 참조.
 metadata:
-  version: "0.9.0"
-  updated: "2026-11-25"
+  version: "0.10.0"
+  updated: "2026-12-23"
 ---
 
 # Frontend Design Taste (프론트엔드 디자인 취향)
@@ -152,6 +152,8 @@ DESIGN.md는 "어떻게 보이나"(색·서체)를 정하고, 이 단계는 "무
 | 모든 카드 같은 반경·같은 회색 그림자, 모든 섹션 fade+slide-up·모든 카드 hover | 위계에 따라 다르게, 모션은 동작 응답만(`references/motion.md`) |
 | "제출/확인" 버튼, 사과형 오류("죄송합니다") | 일어나는 일 그대로("변경 저장"), 오류는 원인+해결 |
 | 숫자·문장 나열로 끝나는 판정·지표 화면 | 결론 1줄 + 기준 대비 막대 + 근거 접기(`references/patterns/verdict-score-report.md`) |
+| 제목에서 한 단어만 색·기울임, 검정 바탕 + 형광 초록·주홍 강조 하나 (공식 스킬 2026-12-23판) | 제목은 한 색으로 크기·굵기만. 강조색은 제품·DESIGN.md에서 |
+| 출처 없는 「10,000+ 팀이 사용」, 「✨ 새 기능」 배지 | 확인한 숫자와 출처, 없으면 뺀다 |
 | 이모지를 아이콘·라벨 장식으로 | 선 아이콘 한 벌을 한 크기·한 굵기로, 색은 그 글자 역할 색. 범주 색은 작은 점(unslop §3) |
 | 모든 요소가 알약 모양, 안팎 반경이 같음 | 안쪽 반경 = 바깥 반경 − 사이 패딩(최소 4)(`references/tokens.md`) |
 | 같은 크기 차트 두 개, 지표 카드마다 채우기용 스파크라인 | 메인 차트 하나만 크게, 나머지는 작고 다른 꼴(가는 막대 순위 목록·짧은 표). 지표 카드는 라벨·숫자·비교 붙은 변화만 |
@@ -219,6 +221,7 @@ ui-check: <폭별 결과, 넘긴 경고와 이유>
 
 - [ ] `ui-check`가 「passed」인가? 넘긴 경고마다 이유를 적었나?
 - [ ] 빈/로딩/에러(+실시간이면 stale) 상태가 모두 있나?
+- [ ] 데이터가 채우는 화면이면 나쁜 데이터(긴 이름·빈 값·0건·1건·큰 수)로도 `ui-check`를 돌렸나(`references/worst-data.md`)?
 - [ ] 모바일에서 접히나(반응형 보장)? `ui-check`가 찍은 390 스크린샷을 Read로 봤나?
 - [ ] DESIGN.md가 있으면 그 색·서체·반경·컴포넌트 토큰을 썼나? 문서의 Don't를 어기지 않았나? 브랜드 로고·이름·전용 서체가 남지 않았나?
 - [ ] 숫자는 `tabular-nums`인가(모노는 ID·코드만)? 데이터 표·지표에 세리프를 안 썼나? 글자 크기 5개 이하인가?
@@ -268,7 +271,8 @@ godot --path <프로젝트> --script "${CLAUDE_PLUGIN_ROOT}/skills/ui/scripts/go
 - `references/tokens.md` — 그림자 3종·의미 상태색쌍·룩업맵 패턴·폰트 페어링 (복붙). DESIGN.md도 기존 테마도 없을 때의 기본값. 프론트 구현/리뷰 시 읽는다.
 - `references/audit.md` — 기존 화면 개선 감사 절차(스크린샷 → 패스 10개 → 상위 3개 → 고치는 순서 → 보존 규칙 → 3라운드). 이미 있는 화면을 고칠 때 읽는다.
 - `references/patterns/charts.md` — 차트 종류 고르기·두 계열 겹치기(가격 선 + 거래량 막대)·드문/빈 구간·높이 예약·표 대체. 차트를 만들거나 고칠 때 읽는다.
-- `references/patterns/README.md` — 화면 패턴 카탈로그 12군(판정·점수 리포트, KPI, 표, 목록+지도, 점진적 공개, 상태, 필터, 폼, 범례·주석, 알림·배지, 모바일) — 측정 가능한 규칙·실제 예시·출처. 화면을 만들기 전에 해당 파일을 읽는다.
+- `references/worst-data.md` — 나쁜 데이터로 화면 깨 보기(넣어 볼 값·고장 표·자르기 기준). 데이터가 채우는 화면을 넘기기 전에 읽는다.
+- `references/patterns/README.md` — 화면 패턴 카탈로그 13군(판정·점수 리포트, KPI, 표, 목록+지도, 점진적 공개, 상태, 필터, 폼, 범례·주석, 알림·배지, 모바일, 쇼핑·결제·권한 요청) — 측정 가능한 규칙·실제 예시·출처. 화면을 만들기 전에 해당 파일을 읽는다.
 - `references/patterns/sources.md` — 무료 UI 레퍼런스 출처(실제 화면 갤러리·디자인 시스템·MCP)와 약관·라이선스. 레퍼런스를 찾을 때 읽는다.
 - `references/official-guides.md` — Anthropic 공식 프론트엔드·디자인 권장과 dev:ui 대조·충돌 판정. 규칙을 바꿀 때 읽는다.
 - `references/motion.md` — MOTION dial별 모션 수치·reduced-motion·모션 그래픽(코드로 프레임 렌더) 범위. 애니메이션을 넣을 때 읽는다.
@@ -281,4 +285,5 @@ godot --path <프로젝트> --script "${CLAUDE_PLUGIN_ROOT}/skills/ui/scripts/go
 2026-10-14 보강(전부 MIT, 데이터 화면에 맞는 것만 증류 — 랜딩·이미지 생성 지침은 가져오지 않음): Leonxlnx/taste-skill(감사 패스·고치는 순서·간격·색 비율·숫자), nextlevelbuilder/ui-ux-pro-max-skill(charts.csv·ux-guidelines.csv), kylezantos/design-motion-principles(모션 AI 티 임계값), bergside/design-md-chrome(사이트 → DESIGN.md 추출).
 2026-11-04 보강: benjitaylor/skills `stageshow`(MIT, Copyright (c) 2026 Benji Taylor) — 화면을 재서 결함을 이름으로 내는 검사(`scripts/film-checks.mjs`의 생각과 일부 기준값, 코드는 새로 씀)·되풀이 결함 표·「Not checked」 인계. 가짜 제품 화면 규칙·부품 묶음·로고 그림은 업무 화면에 맞지 않아 가져오지 않았다(홍보용 그림이 필요하면 stageshow 를 그대로 설치해 쓴다).
 2026-11-17 보강: heydamir/unslop(CC BY 4.0, Damir Sokolovsky — 고칠 양 정하기·방향 다섯 줄·모먼트 색·글 먼저·4px 격자·굵기·이모지 아이콘·안쪽 반경·차트 위계·템플릿 검사를 증류·변경, 겉모양만 다루고 내용은 안 바꾸는 범위라 「내용을 이해한 화면」 규칙은 실사례에서 새로 씀) · GoogleChrome/modern-web-guidance(Apache-2.0 — 본문은 옮기지 않고 CLI 검색만 부름, 6절).
+2026-12-23 보강: emilkowalski/skills `break-ui`(MIT, Emil Kowalski — 나쁜 데이터 절차·고장 표를 줄여 옮김) · Baymard·web.dev·Android 문서(쇼핑·결제·권한 패턴, 요약만).
 버전은 프론트매터 `metadata`.
