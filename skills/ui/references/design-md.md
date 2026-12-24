@@ -1,5 +1,7 @@
 # DESIGN.md 레퍼런스 (awesome-design-md)
 
+**사용자가 사이트를 지정했거나 「○○처럼」이라고 했을 때만 쓴다.** 그 밖의 새 화면은 제품에 맞춰 자유롭게 정한다(SKILL.md 「디자인 기준」).
+
 출처: [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md)(MIT, 2026-10-08 기준 ★약 12만, 74개 사이트).
 실제 사이트에서 뽑은 디자인 시스템 문서다. [Google Stitch DESIGN.md 형식](https://stitch.withgoogle.com/docs/design-md/overview/)을 따른다.
 - 앞부분 YAML: 색·서체·모서리 반경·간격 토큰
@@ -37,7 +39,7 @@ curl -fsSL https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/de
 4. **데이터 화면 보정.** 대부분 마케팅 페이지에서 뽑은 문서라 큰 디스플레이 서체와 여백이 기본이다. 관제·대시보드(DENSITY ≥ 8)에서는 색·선·반경·컴포넌트 문법만 가져오고,
    크기·여백·카드 규칙은 Cockpit 모드를 따른다.
 
-## 프로파일별 추천 (먼저 여기서 1개)
+## 프로파일별 후보 (사용자가 본뜰 사이트를 고르고 싶어 할 때 보여 준다)
 
 | 프로파일 | 추천 slug | 성격 |
 |---|---|---|
