@@ -219,7 +219,7 @@ python tools/export.py codex --project <게임 저장소 경로>   # AGENTS.md�
 |---|---|---|
 | **규칙** `rules.md` | 세션 시작 훅(`hooks/session-start.sh`)이 매 세션 Claude에게 넣는다 | 작업 원칙(Karpathy 가이드라인의 Opus 5.5판) · 규모 판정(S·M·L) · superpowers 경계 · 모델·위임 규칙 |
 | **NEXT.md** (프로젝트 루트) | 스킬이 단계마다 덮어쓰는 "지금 어디까지 왔나" 블록 | 같은 훅이 세션 시작 때 함께 넣는다. "다음 진행해"가 여기서 이어진다 |
-| **스킬** `skills/` | design · build · ui · audit · setup · guide | 필요할 때만 로드되는 단계별 절차 |
+| **스킬** `skills/` | design · build · ui · names · audit · setup · guide | 필요할 때만 로드되는 단계별 절차 |
 | **에이전트** `agents/` | `dev:reviewer`(high) · `dev:deep`(high) · `dev:quick`(low) | 독립 리뷰, 깊은 작업, 대량 기계 작업 위임. 모델은 부를 때 준다 |
 
 ```
@@ -229,7 +229,7 @@ rules.md                        작업 규칙 (훅이 주입)
 rules-models/                   모델별 지침 (훅이 세션 모델로 골라 주입)
 output-styles/ste-korean.md     정비 문체(항공정비 문서 방식 — 답부터·600자 안·사용자가 아는 말) — 플러그인이 켜지면 자동으로 쓰는 출력 스타일, 요청마다 들어감
 hooks/                          세션 시작 훅(규칙 두 조각·모델 지침·NEXT 네 출력, 크기 시험 test-session-start.sh) · Stop 검증 게이트(verify-gate.sh, 자체 시험 test-verify-gate.sh) · RTK 출력 줄이기(rtk.sh, 자체 시험 test-rtk.sh) · Stop 문체 검사(ste-check.sh → ste_check.py, 자체 시험 test_ste_check.py) · 세션 시작 플러그인 옛 판 정리(prune_plugin_cache.py — 1.20.1 부터 모든 플러그인) · 세션 종료 정리(session_end_cleanup.py — 프로세스 나무·스크래치, py-hook.sh 가 부름)
-skills/design|build|ui|audit|setup|guide
+skills/design|build|ui|names|audit|setup|guide
 agents/reviewer|deep|quick
 tools/skill_catalog.py          설치 스킬·토큰·라우팅 표 검사
 tools/export.py                 규칙·스킬을 Codex·Antigravity로 복사
@@ -423,6 +423,8 @@ Godot 게임 UI 쪽은 1만★ 넘는 스킬이 없어(godot-mcp 5.6k, awesome-g
 Remote Control 세션에서는 `/plugin`이 막혀 있으므로 같은 PC의 터미널에서 `claude plugin marketplace add <repo>` → `claude plugin install <name>@<marketplace>`를 쓴다.
 
 ## 변경 이력
+
+**2026-12-24 — 1.25.0 이름으로 시키기.** 사용자 「이렇게 얻은 정보를 sangchane dev 스킬에 분야나 카테고리에 맞게 적용시켜두고 필요할때 불러서 사용할 수 있도록 만들어」. 새 스킬 `dev:names` 0.1.0: 막연한 주문을 정확한 이름으로 바꾸는 분야별 사전(게임 · 화면 · 움직임 · 차트·발표·보고서 · 분석 틀). 인스타에서 모은 글 152개 중 「이름으로 시키기」 계열 20개를 줄여 담았다. 게임 카메라 이름 6개는 원 강연 글에서, 엔진 설정 이름은 Godot·Phaser 소스에서 확인했다. 나머지는 올린 사람 말이라고 파일마다 적었다. build·ui 는 필요할 때 표 하나만 읽는다(build 0.13.2 · ui 0.11.1). 넣지 않은 것: 소식 글, 설치해야 쓰는 도구, 이미 `ui` 에 있는 쇼핑·결제 규칙.
 
 **2026-12-24 — 1.24.0 디자인은 자유롭게, 바로 쓰는 값은 남긴다.** 사용자 「디자인 자유롭게 하고 전화번호 같은 값은 남겨서 배포해」. ① 새 화면을 74개 사이트 중 하나에서 출발시키던 규칙을 없앴다. 제품에 맞는 방향을 먼저 정하고 `DESIGN.md` 를 직접 쓴다. 사이트 문서는 사용자가 지정했을 때만 받는다. ② 의미 표는 지표·점수·비율·판정에만 쓴다. 비교 기준이 없다고 값을 빼지 않는다. 전화번호·이름·주소·날짜·메모와 원래 있던 값은 남긴다(ui 0.11.0 · build 0.13.1).
 
