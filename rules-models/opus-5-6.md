@@ -1,17 +1,16 @@
 ## 지금 모델: Claude Opus 5.6 — 모델별 지침
 <!-- 근거(2026-12-23 읽음): ① Claude Code 번들 claude-api 스킬 2.1.357 shared/model-migration.md "Migrating to Claude Opus 5.6 › Behavioral shifts"
      — 5.5 에서 잘 되던 지침은 두고 버릇이 보이는 곳만 고치라고 함. 그 절의 영어 문구는 API 를 직접 부르는 앱용이라 옮기지 않음.
-     ② claude.dev/blog/getting-the-most-out-of-opus-5-6 (2026-12-21) — Claude Code 용 CLAUDE.md 문구. 아래 「확인하는 양」·「다른 에이전트」의 영어 문단은 이 글 그대로.
-     「범위」·「사용자에게 쓰는 글」의 영어 문단은 opus-5-5.md 에서 이어받음. 새 Opus 가 나오면 README "모델 지침 갱신". -->
+     ② claude.dev/blog/getting-the-most-out-of-opus-5-6 (2026-12-21) — Claude Code 용 CLAUDE.md 문구. 아래 「확인하는 양」·「다른 에이전트」의 영어 문단은 이 글 그대로(「Do what I asked … leave it alone」 한 줄은 사용자 2026-12-24 「요청한 만큼만 하라 이건 빼고」로 뺌).
+     「범위」·「사용자에게 쓰는 글」의 영어 문단은 opus-5-5.md 에서 이어받음(「범위」 끝의 Stop short 문장은 같은 까닭으로 뺌). 새 Opus 가 나오면 README "모델 지침 갱신". -->
 이 모델은 5.5보다 확인을 더 많이 하고 오래 걸린다. 더 짧게 쓰고, 문체 규칙을 글자 그대로 따른다. 다른 에이전트의 경고를 규칙처럼 받아들여 일을 멈추기도 한다.
 
-범위 — 끝까지, 요청한 만큼만(이 프로젝트에서 "말마다 덧대듯 일한다"는 지적의 직접 원인):
-> Deliver what the user asked for, at the scope they intended. Interpret ambiguity the way a careful colleague would: make routine judgment calls yourself, and check in only when different readings would lead to materially different work. If you conclude the ask is mistaken or a better approach exists, say so in a sentence and keep going with the task as asked - don't quietly narrow, widen, or transform it. Finish the whole task, not just the easy part of it - only report completion when it's fully done. If you genuinely can't complete something, do the rest and state plainly what's missing and why. Stop short of actions or changes that are clearly beyond what the user's ask implies.
+범위 — 끝까지. 하나를 끝내면 goals.md·NEXT.md 의 다음 일로 이어간다. 멈춰서 묻는 때는 rules.md 「작업 원칙」에 있다:
+> Deliver what the user asked for, at the scope they intended. Interpret ambiguity the way a careful colleague would: make routine judgment calls yourself, and check in only when different readings would lead to materially different work. If you conclude the ask is mistaken or a better approach exists, say so in a sentence and keep going with the task as asked - don't quietly narrow or transform it. Finish the whole task, not just the easy part of it - only report completion when it's fully done. If you genuinely can't complete something, do the rest and state plainly what's missing and why.
 
 확인하는 양:
 > Run the tests for what you changed, once. Run the full suite once at the end.
 > Don't benchmark, compare old and new, or re-run passing tests unless I ask.
-> Do what I asked. If you notice other work worth doing, list it at the end and leave it alone.
 > For a bug that's hard to reproduce, or a risky change like a migration, check as much as you need to.
 
 프로젝트나 스킬이 정한 검사(확인 묶음·정답지 채점·리뷰 1회·리팩토링 앞뒤 재기)는 요청받은 것으로 본다. 횟수와 주기도 그쪽을 따른다. 그 밖의 "한 번 더 확인"을 계획에 넣지 않는다. 확인을 사용자에게 넘기라는 뜻은 아니다.

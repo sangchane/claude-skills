@@ -33,6 +33,7 @@ dev:design(L 신규 설계)에서만 켠다 — 언어별 패턴·리뷰어 변�
 - **리뷰 횟수**: `superpowers:requesting-code-review`·`/code-review`는 둘 다 리뷰어를 띄운다. → 정확성 1회는 둘 중 하나, 복잡도는 `ponytail:ponytail-review` 선택.
   돈·안전·법 고위험은 `/security-review` + dev:reviewer 에이전트 1명을 생성 모델과 다른 등급으로 더한다.
 - **서브에이전트 과다**: `superpowers:subagent-driven-development`는 작업 1개에 서브에이전트 3개. → BUILD 기본은 `superpowers:executing-plans`(같은 세션), 상한은 `model-routing.md`.
+- **마무리 메뉴**: `superpowers:finishing-a-development-branch`(와 이것을 끝에 부르는 `executing-plans`)는 선택지를 띄우고 답을 기다린다. → dev SHIP이 우선: 묻지 않고 커밋하고, 배포 명령이 있으면 배포한다.
 - **판정자 편향**: ponytail 훅은 모든 서브에이전트에 사다리를 넣어 REVIEW·GATE 판정자가 "짧은 쪽 선호"를 가질 수 있다.
   판정 프롬프트에 "길이는 품질이 아니다"를 둔다(design `judge-prompt.md`). 코딩 에이전트로 한정하려면 `PONYTAIL_SUBAGENT_MATCHER`.
 - **Karpathy 가이드라인 플러그인**: dev 규칙의 작업 원칙이 같은 내용의 Opus 5.5판이다. 프로젝트에 andrej-karpathy-skills 플러그인이 설치돼 있으면 끈다.

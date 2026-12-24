@@ -227,7 +227,7 @@ python tools/export.py codex --project <게임 저장소 경로>   # AGENTS.md�
 .claude-plugin/marketplace.json 마켓플레이스 정보(이름 sangchane)
 rules.md                        작업 규칙 (훅이 주입)
 rules-models/                   모델별 지침 (훅이 세션 모델로 골라 주입)
-output-styles/ste-korean.md     정비 문체(항공정비 문서 방식 10항) — 플러그인이 켜지면 자동으로 쓰는 출력 스타일, 요청마다 들어감
+output-styles/ste-korean.md     정비 문체(항공정비 문서 방식 — 답부터·600자 안·사용자가 아는 말) — 플러그인이 켜지면 자동으로 쓰는 출력 스타일, 요청마다 들어감
 hooks/                          세션 시작 훅(규칙 두 조각·모델 지침·NEXT 네 출력, 크기 시험 test-session-start.sh) · Stop 검증 게이트(verify-gate.sh, 자체 시험 test-verify-gate.sh) · RTK 출력 줄이기(rtk.sh, 자체 시험 test-rtk.sh) · Stop 문체 검사(ste-check.sh → ste_check.py, 자체 시험 test_ste_check.py) · 세션 시작 플러그인 옛 판 정리(prune_plugin_cache.py — 1.20.1 부터 모든 플러그인) · 세션 종료 정리(session_end_cleanup.py — 프로세스 나무·스크래치, py-hook.sh 가 부름)
 skills/design|build|ui|audit|setup|guide
 agents/reviewer|deep|quick
@@ -423,6 +423,8 @@ Godot 게임 UI 쪽은 1만★ 넘는 스킬이 없어(godot-mcp 5.6k, awesome-g
 Remote Control 세션에서는 `/plugin`이 막혀 있으므로 같은 PC의 터미널에서 `claude plugin marketplace add <repo>` → `claude plugin install <name>@<marketplace>`를 쓴다.
 
 ## 변경 이력
+
+**2026-12-24 — 1.23.0 알아듣기 쉬운 답 · 과한 제한 풀기.** 사용자 「항공정비어로 답변 하라고 한거 정말 잘 안지켜지던데」 「1번 말투는 왜 고정하는지 모르겠네」 「요청한 만큼만 하라 이건 빼고」. ① 정비 문체: 첫 줄에 정해진 낱말을 강제하던 것을 없앴다. 대신 답부터 · 600자 안 · 내가 지은 말과 번호 이름(「일감 6」) 금지 · 화면은 그림 먼저. 훅도 겉모양 대신 길이 · 번호 이름 · 묻지 않는 「답이 필요합니다」 · 「위험: 없음」을 잰다. ② 하나를 끝내면 다음 기능으로 이어간다. 이와 부딪치던 모델 지침의 「시킨 것만」 문장을 뺐다. ③ goals.md 없이도 버그 · 작은 수정 · 리팩토링은 바로 한다. 뻔한 기능에는 분야 조사와 정답지를 요구하지 않는다. ④ superpowers 마무리 메뉴와 계획 없는 `executing-plans` 를 뺐다(묻지 않고 커밋과 충돌). ⑤ design: 시제품 방식을 게임용 하나에서 불확실한 것에 따라 고르게, HTTP 계약 틀은 안 맞으면 뺄 수 있게. ⑥ 서로 어긋나거나 겹친 줄 정리(리뷰 횟수 · 숫자 서체 · 모션 · 질문 형식 · 바닥선 범위 · 배포 안전장치). 근거와 비교: `skills/build/references/evidence.md`(build 0.13.0 · design 1.7.0 · ui 0.10.2).
 
 **2026-12-23 — 1.22.1 열린 창이 쓰는 판은 지우지 않는다.** 사용자 「clear하면 지침 빠지는 것도 고쳐」. 1.19.0 으로 연 창을 켜 둔 채 dev 를 1.22.0 까지 올렸더니 1.19.0 폴더가 지워졌고, 그 창에서 `/clear` 하자 세션 시작 훅 4개가 「Plugin directory does not exist」로 실패해 규칙과 모델 지침이 빠졌다. `hooks/prune_plugin_cache.py` 가 설치된 판과 최근 판 1개만 남겼기 때문이다. 이제 `<판>/.in_use/<pid>`(Claude Code 가 적는 표시)의 프로세스가 살아 있으면 남긴다. 강제로 꺼진 창의 표시는 pid 가 죽어 있어 막지 않는다. 시험: `--test` 에 산 pid · 죽은 pid 를 더했다.
 

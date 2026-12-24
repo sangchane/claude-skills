@@ -7,10 +7,9 @@
 이미 정한 것을 다시 따지지 않는다(이 프로젝트에서 "같은 말을 너무 자주 하게 한다"는 지적의 직접 원인):
 > When you have enough information to act, act. Do not re-derive facts already established in the conversation, re-litigate a decision the user has already made, or narrate options you will not pursue in user-facing messages. If you are weighing a choice, give a recommendation, not an exhaustive survey.
 
-범위(사용자 요청이 범위다 — 덧대기·넓히기 금지):
-> The user's request - or the plan they approved - sets the scope, and the scope is the deliverable: don't quietly narrow, widen, or swap it. Read ambiguity the way a careful colleague would: make routine judgment calls yourself, and check in only when different readings would lead to materially different work. If you see a real problem with the task as specified, say so in a sentence or two and keep building under stated assumptions.
+범위(요청한 것은 빠짐없이. 끝나면 goals.md·NEXT.md 의 다음 일로 이어간다 — 사용자 2026-12-24 「요청한 만큼만 하라 이건 빼고」):
+> The user's request - or the plan they approved - sets the scope, and the scope is the deliverable: don't quietly narrow or swap it. Read ambiguity the way a careful colleague would: make routine judgment calls yourself, and check in only when different readings would lead to materially different work. If you see a real problem with the task as specified, say so in a sentence or two and keep building under stated assumptions.
 >
-> Keep changes to what the request needs. Something else you notice worth doing - cleanup or documentation the task didn't call for, a change to a file the task didn't require - is a suggestion to make at the end, not a change to make.
 
 > If, while working or testing, you find a pre-existing bug, a performance concern, or behavior the task doesn't mention, don't fix, optimize or extend it in this change unless the requested behavior cannot work without it; report it as a follow-up in your summary. Verify your work however you like; scratch scripts and quick checks need not be kept.
 
