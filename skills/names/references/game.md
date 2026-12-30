@@ -1,4 +1,4 @@
-# 게임 — 카메라 · 타격감 · 이펙트
+# 게임 — 카메라 · 타격감 · 그림체 · 이펙트
 
 ## 카메라 (옆으로 달리고 점프하는 게임)
 
@@ -34,7 +34,51 @@ AI에게 맡기면 카메라를 캐릭터에 그대로 붙이기 쉽다(position
 
 ## 타격감
 
-준비 동작 → 맞는 순간 멈춤(hit stop) → 흔들림(screen shake) 순서로 만든다. 멈춤은 한 사례에서 0.14초였다. 정답이 아니라 시작 값이다. 원작 이식이면 원작 값을 따른다.
+준비 동작 → 맞는 순간 멈춤 → 흔들림 순서로 만든다. 때리는 동작은 그대로 두고 아래만 더해도 달라진다. **1~4를 먼저 넣고** 모자라면 더한다.
+
+| 이름 | 뜻 | 뺄 때·주의 |
+|---|---|---|
+| 1 hit stop | 맞는 순간 아주 잠깐 멈춘다 | 한 사례에서 0.14초. 정답이 아니라 시작 값이다. 연타 게임은 더 짧게. 여럿이 하는 게임은 서버 시간을 멈추지 말고 그림만 멈춘다 |
+| 2 hit flash | 맞은 적이 하얗게 번쩍인다 | 화면 전체를 번쩍이지 않는다(빛에 민감한 사람) |
+| 3 knockback | 맞은 방향으로 밀려난다 | 벽·낭떠러지에서 끼지 않는지 본다. 판정이 바뀌므로 서버가 정한다 |
+| 4 layered impact sound | 낮은 소리와 높은 소리를 겹친다 | 여럿이 한꺼번에 맞을 때 소리 수를 제한한다 |
+| 5 hit reaction | 휘청이거나 무릎을 꿇는다 | 약한 공격마다 넣으면 적이 아무것도 못 한다 |
+| 6 impact particles | 부딪친 자리에서 불꽃이 튄다 | 캐릭터를 가리지 않게 |
+| 7 screen shake | 화면이 흔들린다 | 센 공격에만. 끄는 설정을 둔다 |
+| 8 squash and stretch | 찌그러졌다 늘어난다 | 만화풍에 맞다. 사실적인 그림에는 약하게 |
+| 9 slow motion | 마지막 한 방을 느리게 | 보스·마지막 적에만 |
+
+원작 이식이면 원작 값을 따른다. 엔진: Phaser `Camera.shake` · `flash`, Godot `Engine.time_scale`(게임 전체가 느려지므로 짧게 쓰고 꼭 되돌린다).
+
+시키는 문장: 「때리는 동작은 그대로 두고, 맞는 순간 0.1초 멈추고(hit stop) 맞은 적이 하얗게 번쩍이고(hit flash) 맞은 방향으로 밀려나게(knockback) 해 줘. 하나씩 끄고 켤 수 있게.」
+
+## 그림체 (3D)
+
+「진짜처럼」「만화처럼」 대신 이름을 댄다. 줄마다 앞의 것부터 하나씩 넣고, 넣을 때마다 돌려 보고 초당 장면 수를 잰다. 폰에서는 반사·안개·흐림이 먼저 느려진다.
+
+| 원하는 것 | 먼저 | 그다음 |
+|---|---|---|
+| 진짜처럼 | 밝기 맞추기 ACES tone mapping · 재질 PBR(거칠기 roughness, 요철 normal map) · 빛 방향 그림자 soft shadows · 구석 어둡게 ambient occlusion | 바닥 얼룩 procedural noise · 간판 번짐 emissive + bloom · 빛줄기 volumetric fog · 젖은 바닥 planar reflection · 잎에 비친 빛 subsurface scattering · 테두리 빛 fresnel rim · 물결 빛무늬 caustics |
+| 만화처럼 | 두 단계 그림자 cel shading · 외곽선 outline · 색 줄이기 limited palette | 그늘을 보라색으로 colored shadows · 나뭇잎을 덩어리로 stylized foliage · 붓으로 그린 하늘 hand-painted sky · 그늘 점무늬 halftone · 뭉게뭉게 먼지 stylized VFX · 속도 줄 speed lines |
+| 장난감처럼 | 앞뒤 흐리게 shallow depth of field · 땅에 붙은 카메라 low-angle tracking shot · 둘레를 더 크게 scale contrast | 태엽 wind-up key · 젖은 흙 wet surface · 나뭇잎 그림자 dappled light · 빛줄기 god rays · 물 튀기기 water splash |
+| 밤거리 | 밤하늘 빛 night HDRI · 간판 emissive + bloom · 젖은 도로 planar reflection | 전조등 빛줄기 volumetric light · 비·연기 particle system · 달릴 때 배경만 motion blur |
+| 물건이 많은 거리 | 같은 것을 한 번에 그리기 GPU instancing | |
+
+| 하는 일 | Godot 4 | Three.js |
+|---|---|---|
+| 밝기 맞추기 | `Environment.tonemap_mode` | `ACESFilmicToneMapping` · `AgXToneMapping` |
+| 구석 어둡게 | `Environment.ssao_enabled` | WebGPU용 `GTAONode` |
+| 번짐 | `Environment.glow_enabled` | `UnrealBloomPass` |
+| 안개·빛줄기 | `Environment.volumetric_fog_enabled` | WebGPU용 `GodraysNode` |
+| 만화 그림자 | `BaseMaterial3D.diffuse_mode` = `DIFFUSE_TOON` | `MeshToonMaterial` |
+| 외곽선 | 재질 `grow`로 키운 뒷면 | `OutlineEffect` |
+| 테두리 빛 · 속 비침 | `rim_enabled` · `subsurf_scatter_enabled` | |
+| 앞뒤 흐리게 | `CameraAttributesPractical`의 `dof_blur_*` | `BokehPass` |
+| 바닥 반사 | `Environment.ssr_enabled` · `ReflectionProbe` | `Reflector` |
+| 점무늬 | 셰이더 | `HalftonePass` |
+| 한 번에 그리기 | `MultiMesh` | `InstancedMesh` |
+
+2D 게임에서는 외곽선 · 색 줄이기 · 색 그림자 · 속도 줄만 옮겨 쓴다. 원작 이식이면 그림체를 바꾸지 않는다.
 
 ## 코드로 그리는 이펙트
 
@@ -51,4 +95,5 @@ AI에게 맡기면 카메라를 캐릭터에 그대로 붙이기 쉽다(position
 
 - 카메라 이름: Itay Keren, 「Scroll Back: The Theory and Practice of Cameras in Side-Scrollers」(GDC 2015) — 여섯 이름과 뜻을 2026-12-24 원문에서 확인. https://docs.google.com/document/d/1iNSQIyNpVGHeak6isbP6AHdHD50gs8MNXF1GCf08efg/pub · 알게 된 글: 인스타 ai.forge.kr `DhS4eKXz8CK`
 - 엔진 설정 이름: godotengine/godot `Camera2D.xml`, phaserjs/phaser `Camera.js` 를 2026-12-24 확인. 「뺄 때·주의」의 일부와 비스듬히 보는 게임 추천은 이 스킬의 판단이다.
-- 타격감·이펙트: 인스타 _choosit `DfLxPTZktTH` `DgPWnjuFUos`(patch-gg/pixelfx 를 써 본 글) — 올린 사람 말, 직접 재지 않음.
+- 타격감 이름 9개·그림체: 인스타 bamdalbear `DheRbbmomxm` `DhYTV9Xo5b1` `DhasZB8ozoq` `DhhJtQQI5r2`, lazy_owen `DhfVw6jsxY4`(2026-12-25~29) — 올린 사람 말. 엔진 이름은 godotengine/godot 클래스 문서와 mrdoob/three.js 소스에서 2026-12-30 확인. 넣는 순서와 「뺄 때·주의」는 이 스킬의 판단이다.
+- 0.14초·이펙트: 인스타 _choosit `DfLxPTZktTH` `DgPWnjuFUos`(patch-gg/pixelfx 를 써 본 글) — 올린 사람 말, 직접 재지 않음.

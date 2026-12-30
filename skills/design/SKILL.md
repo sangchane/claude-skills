@@ -12,8 +12,8 @@ description: |
 argument-hint: "[spike|lite|full] [한 줄 아이디어]"
 effort: high
 metadata:
-  version: "1.7.0"
-  updated: "2026-12-24"
+  version: "1.7.1"
+  updated: "2026-12-30"
 ---
 
 # Service Autopilot (서비스 기획·설계 오토파일럿)
