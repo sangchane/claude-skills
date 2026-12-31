@@ -12,7 +12,7 @@ description: |
 argument-hint: "[spike|lite|full] [한 줄 아이디어]"
 effort: high
 metadata:
-  version: "1.7.1"
+  version: "1.7.2"
   updated: "2026-12-30"
 ---
 

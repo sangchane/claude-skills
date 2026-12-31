@@ -68,6 +68,18 @@ headroom install status              # Healthy: yes 가 나와야 맞다
 </details>
 
 <details>
+<summary>자바스크립트로 그리는 웹페이지의 글까지 읽으려면 obscura (선택)</summary>
+
+[obscura](https://github.com/h4ckf0r0day/obscura)(Apache-2.0)는 창 없는 가벼운 브라우저다. WebFetch·Jina 가 글을 빠뜨리는 페이지를 읽을 때만 쓴다. 화면 확인은 계속 Playwright 가 한다.
+
+```bash
+brew install obscura        # 맥, 약 210MB. 윈도는 Releases 의 obscura-x86_64-windows.zip
+obscura --version
+```
+- 쓰는 법과 함정(`--wait 4`)은 `skills/build/references/reverse-engineering.md` 3-2a. 끄려면 `brew uninstall obscura`.
+</details>
+
+<details>
 <summary>새 서비스 설계를 자주 한다면 (선택)</summary>
 
 설계 도구 상자 ecc를 설치하고, 무거우니 평소엔 꺼 둔다. 설계하는 프로젝트에서만 켠다.
@@ -416,7 +428,7 @@ Godot 게임 UI 쪽은 1만★ 넘는 스킬이 없어(godot-mcp 5.6k, awesome-g
 `mvanhorn/last30days-skill`(86.9k★ MIT — 인스타·틱톡 전체 조사는 유료 키, X 는 로그인이나 키가 필요하고 매 답 끝에 도는 Stop 훅을 단다),
 `blader/humanizer`(83.7k★ MIT — 영어용) · `epoko77-ai/im-not-ai`(7.2k★ — 한국어용이지만 1항 미달), `vercel-labs/agent-browser`(56.7k★ — Playwright·Chrome 도구와 겹침),
 `JuliusBrussee/caveman`·`ayghri/i-have-adhd`(짧게 답하기 — 「정비 문체」와 겹침).
-검토 후 넣지 않음(2026-12-30, 보관함에 넣은 계정·영상): `h4ckf0r0day/obscura`(46.4k★ Apache-2.0, push 12-28 — AI 전용 브라우저. 1항 미달이고, 크롬이 아닌 엔진이라 우리 화면 확인에는 못 쓴다. 글을 많이 읽는 일이 생기면 그때 잰다), lazy_owen 「설치할 100가지」(60개만 공개 — 쓸 것은 이미 설치했거나 위에서 검토함. 나머지는 마케팅·광고·영업용).
+검토 후 넣지 않음(2026-12-30, 보관함에 넣은 계정·영상): `h4ckf0r0day/obscura`(화면 확인용으로는 못 쓴다 — 크롬이 아닌 엔진. 글 읽기용으로는 2026-12-31 에 재서 넣음 — 1절 「obscura」), lazy_owen 「설치할 100가지」(60개만 공개 — 쓸 것은 이미 설치했거나 위에서 검토함. 나머지는 마케팅·광고·영업용).
 후보(미설치): `cloudflare/security-audit-skill`(89.7k★ MIT, push 12-17 — 저장소 **전체** 보안 점검. 변경 하나는 `/security-review` 가 이미 맡는다). README 측정으로 전체 점검 한 번에 17~51달러·1~2.5시간, 일회용 컨테이너 권장. 4항(우리 PC 스모크)을 아직 못 했다 — 돈·로그인 저장소를 내보내기 전에 컨테이너에서 한 번 재고 정한다.
 
 흡수 완료: `ponytail`(121k★, 2026-09-04), `superpowers`(281k★, 2026-09-07 — 구현 단계 엔진으로 배선). 후보(미설치): `skill-creator`(공식 마켓, 스킬 평가 도구).
@@ -424,6 +436,8 @@ Godot 게임 UI 쪽은 1만★ 넘는 스킬이 없어(godot-mcp 5.6k, awesome-g
 Remote Control 세션에서는 `/plugin`이 막혀 있으므로 같은 PC의 터미널에서 `claude plugin marketplace add <repo>` → `claude plugin install <name>@<marketplace>`를 쓴다.
 
 ## 변경 이력
+
+**2026-12-31 — 1.26.1 글 읽기에 obscura.** 사용자 「obscura? 적용하는게 효과 있는지 확인하고 있다면 적용해」. 두 자리에서 쟀다. ① 글 읽기: 자바스크립트로 그리는 페이지에서 Jina 는 173줄 중 97줄 · 24줄 중 1줄, obscura 는 173줄 · 24줄을 읽었다. 그래서 build·design 이 읽은 글이 비었거나 빠졌을 때 쓴다(설치돼 있으면). ② 화면 자동 검사: 결함 7종 중 2종만 잡고 한글이 네모로 나와 넣지 않았다. 12-30 의 「넣지 않음」은 화면 확인에만 남는다.
 
 **2026-12-30 — 1.26.0 서버·DB 코드 이름, 게임 그림체·타격감 이름.** 사용자 「내가 보관함에 넣은정보 취합해서 sangchane dev에 반영해줘」. 보관함에 새로 들어온 계정 셋(techgraphics.kr · bamdalbear · lazy_owen)과 쇼츠 하나를 읽었다. ① `dev:names` 0.2.0: 새 `references/code.md`(느림·캐시·장애·동시 수정·보안 문·패턴·화면 성능·RAG — 증상으로 찾는다), `game.md` 에 타격감 9개와 3D 그림체(진짜·만화·장난감·밤거리), Godot·Three.js 설정 이름은 소스에서 확인. ② 바닥선 4번에 인가(이 사람 것인가) — 로그인은 했는데 번호만 바꿔 남의 자료를 여는 사고가 점검표에 없었다(design 1.7.1). ③ build 는 캐시·동시 수정·외부 호출·권한 코드를 짤 때도 이름 표를 읽는다(build 0.13.3). 넣지 않은 것: 광고, 댓글을 달아야 주는 자료, 면접 문제 풀이, 소식.
 

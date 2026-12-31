@@ -8,7 +8,7 @@ description: |
   도메인을 모르는 새 서비스는 먼저 dev:design.
 argument-hint: "[요청 한 문장 또는 단계명]"
 metadata:
-  version: "0.13.3"
+  version: "0.13.4"
   updated: "2026-12-30"
 ---
 
@@ -92,7 +92,7 @@ superpowers가 실행 엔진이다. 이 스킬은 **규모에 맞게 단계를 �
 | 단계 | 하는 일 | 스킬 |
 |---|---|---|
 | FRAME | 사용자·문제·성공 기준·안 할 것을 3줄로. `superpowers:brainstorming`을 대신한다 | 없음 |
-| EXPLORE | **볼트 · 그래프 먼저**(rules 「문서 지도」) — AGENTS.md 네비게이션의 볼트 인덱스 노트와 graphify 그래프로 이미 정리된 결론 · 판정 장부부터 찾는다(원문 · 데이터를 처음부터 다시 세면 이미 한 판정을 놓친다 — 2026-10-29). 그다음 관련 코드를 직접 읽고 file:line으로 인용. 여러 모듈을 넓게 훑을 때만 Explore 서브에이전트. 바깥 자료(라이브러리 이슈·공식 문서·영상 자막)가 필요하면 원문으로 읽는다. **익숙하지 않은 기능은 맨땅에 만들지 않는다** — 이 코드베이스에 같은 꼴이 없고 표준 방법을 바로 댈 수 없으면, 구현 전에 GitHub에서 관련 오픈소스를 찾아(`gh search repos <주제> --sort stars -L 10`, 코드는 `gh search code`) 3~5개의 접근 방식을 표로 비교한다(프로젝트·별·최근 커밋·접근·장단·라이선스). 고른 방식과 이유를 SPEC 「참고 구현」에 한 줄 적고, 코드를 가져올 때는 라이선스를 지킨다. 연동·재현할 기능이 남의 앱·웹 안에 있으면 `references/reverse-engineering.md` 관문(robots·약관·봇 차단)부터 | `agent-reach`(설치돼 있으면, 없으면 WebFetch) · 남의 앱·웹 동작은 `rea`(설치돼 있으면) · 실행 파일은 rea+Ghidra·IDA Free·objdump(+Hopper 데모) · 브라우저 직접 조작은 `aside` 기본(설치돼 있으면, 사이트가 안 받으면 헤드리스) — `references/reverse-engineering.md` 3-1·3-2 |
+| EXPLORE | **볼트 · 그래프 먼저**(rules 「문서 지도」) — AGENTS.md 네비게이션의 볼트 인덱스 노트와 graphify 그래프로 이미 정리된 결론 · 판정 장부부터 찾는다(원문 · 데이터를 처음부터 다시 세면 이미 한 판정을 놓친다 — 2026-10-29). 그다음 관련 코드를 직접 읽고 file:line으로 인용. 여러 모듈을 넓게 훑을 때만 Explore 서브에이전트. 바깥 자료(라이브러리 이슈·공식 문서·영상 자막)가 필요하면 원문으로 읽는다. **익숙하지 않은 기능은 맨땅에 만들지 않는다** — 이 코드베이스에 같은 꼴이 없고 표준 방법을 바로 댈 수 없으면, 구현 전에 GitHub에서 관련 오픈소스를 찾아(`gh search repos <주제> --sort stars -L 10`, 코드는 `gh search code`) 3~5개의 접근 방식을 표로 비교한다(프로젝트·별·최근 커밋·접근·장단·라이선스). 고른 방식과 이유를 SPEC 「참고 구현」에 한 줄 적고, 코드를 가져올 때는 라이선스를 지킨다. 연동·재현할 기능이 남의 앱·웹 안에 있으면 `references/reverse-engineering.md` 관문(robots·약관·봇 차단)부터 | `agent-reach`(설치돼 있으면, 없으면 WebFetch) · 읽은 글이 비었거나 빠졌으면(자바스크립트로 그리는 페이지) `obscura`(설치돼 있으면, `references/reverse-engineering.md` 3-2a) · 남의 앱·웹 동작은 `rea`(설치돼 있으면) · 실행 파일은 rea+Ghidra·IDA Free·objdump(+Hopper 데모) · 브라우저 직접 조작은 `aside` 기본(설치돼 있으면, 사이트가 안 받으면 헤드리스) — `references/reverse-engineering.md` 3-1·3-2 |
 | SPEC | `references/spec-template.md` (M 1쪽 / L 전체) | 화면이 있으면 `dev:ui` |
 | PLAN | 작업 분해. 첫 3개는 버티컬 슬라이스, 그다음 위험 큰 것부터 | `superpowers:writing-plans` |
 | BUILD | 같은 세션에서 구현. 코드 전에 ponytail 사다리 | tasks.md가 있을 때만 `superpowers:executing-plans`(장부는 tasks.md 하나, 작업 폴더 분리·main 시작은 묻지 않음) · `superpowers:test-driven-development` · `ponytail:ponytail` · 화면이면 `dev:ui` |

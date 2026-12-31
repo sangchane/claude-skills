@@ -2,7 +2,7 @@
 
 > 연동·재현하려는 기능이 **남의 앱·웹사이트 안**에 있을 때 읽는다(예: 부동산 포털 매물 페이지에서 매물 ID·가격·등록일이 어디서 오나).
 > 도구: [morluto/rea](https://github.com/morluto/rea) — "Reverse Engineer Anything" MCP(MIT, ★20.8만, 2026-10-14 확인). 웹사이트(페이지 구조·스크립트·네트워크 관찰), 저장한 HAR, Android APK·기기, JS/Electron, .NET, 네이티브 바이너리를 **증거와 한계를 붙여** 돌려준다.
-> 실행 파일(exe·dll) 풀이는 3-1절(디스어셈블러 둘 이상), 브라우저를 직접 눌러야 하면 3-2절(Aside 기본, 사이트가 안 받으면 헤드리스).
+> 실행 파일(exe·dll) 풀이는 3-1절(디스어셈블러 둘 이상), 브라우저를 직접 눌러야 하면 3-2절(Aside 기본, 사이트가 안 받으면 헤드리스), 글만 읽으면 3-2a절(obscura).
 > 순서: **관문 → 가장 덜 침습적인 방법 → 필요할 때만 REA**. 관문을 건너뛰면 기능을 다 만든 뒤 법·차단 때문에 버리게 된다.
 
 ## 1. 관문 (코드 전에, SPEC "안 할 것·제약"에 기록)
@@ -74,6 +74,20 @@ Hopper 데모: 기한 없이 쓸 수 있다(제한은 30분마다 꺼짐 · 저�
 - `aside exec "<할 일>"` — Aside 의 에이전트에게 맡긴다(하위 에이전트처럼). 결과만 필요할 때.
 - `aside repl "<JS>"` — Playwright 식 JS 로 직접 조작(120초 한도, `const` 가 이어지니 새 이름을 쓴다, `console.log` 로 값을 돌려받음). 사용자가 연 탭은 `listBrowserTabs()` → `attachBrowserTab(id)`/`attachActiveBrowserTab()`, 새 페이지는 `openTab(url)`, 읽기는 `snapshot(page, { interactive: true })`, 확인은 `page.screenshot()`. 사용자가 연 탭에 붙는 것이 2절 ②(사용자가 연 페이지 읽기)와 같은 범위다.
 - `aside memory` 는 사용자의 개인 맥락이다 — 필요한 것만 읽고 저장소에 옮겨 적지 않는다. 결제·보내기·삭제처럼 되돌리기 어려운 클릭은 하기 전에 사용자에게 확인한다.
+
+## 3-2a. 글만 읽기 — obscura (자바스크립트로 그리는 페이지)
+
+누를 것 없이 **공개 페이지의 글만** 필요한데 WebFetch·Jina(`agent-reach`) 결과가 비었거나 빠졌을 때 쓴다. 내 컴퓨터에 띄운 페이지의 글을 볼 때도 쓴다(주소가 바깥 서비스로 나가지 않는다). [obscura](https://github.com/h4ckf0r0day/obscura)(Apache-2.0)는 크롬이 아닌 가벼운 브라우저다. 설치 `brew install obscura`(윈도는 Releases 의 zip).
+
+```bash
+obscura --obey-robots fetch "<URL>" --dump markdown --wait 4 -q -o <스크래치>/page.md     # 길 수 있다. 파일로 받아 필요한 곳만 읽는다
+obscura fetch "http://127.0.0.1:5173/" --allow-private-network --dump text --wait 4 -q    # 내 컴퓨터의 페이지
+```
+- **`--wait 4` 를 빼지 않는다.** 기본값은 늦게 뜨는 글을 기다리지 않고 **오류 없이 빈 결과**를 낸다(0.7초 뒤 뜨는 글도 놓쳤다). 결과가 비었거나 짧으면 `--wait` 를 늘린다.
+- 없는 페이지(404)도 종료 코드 0 이다. 글을 보고 판정한다.
+- **화면 확인·스크린샷에는 쓰지 않는다.** `ui-check` 나쁜 견본의 결함 7종 중 2종만 잡았고 한글이 네모로 나왔다(0.3.0). 화면은 Playwright 가 맡는다.
+- `--stealth` 와 `-stealth` 판은 쓰지 않는다. 봇 차단을 피하는 기능이라 1절 금지에 걸린다. `--obey-robots` 가 막으면 거기서 멈춘다.
+- 로그인한 페이지·개인정보가 있는 페이지는 이것으로 열지 않는다. 페이지 스크립트를 같은 프로세스 안에서 돌린다(공식 문서).
 
 ## 3-2b. 데스크톱 앱 화면 살피기 — agent-desktop (읽기부터)
 
