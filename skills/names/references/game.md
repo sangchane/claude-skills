@@ -91,9 +91,18 @@ AI에게 맡기면 카메라를 캐릭터에 그대로 붙이기 쉽다(position
 | 번쩍임이 주인공을 덮음 | 밝기를 낮추고 나오는 곳만 번쩍이게 |
 | 제일 볼만한 순간이 짧음 | 그 프레임을 더 오래 |
 
+## 그림 몇 장으로 도는 물체
+
+sprite stacking: 위에서 본 얇은 판을 아래부터 쌓고 모두 같은 각도로 돌린다. 모든 방향을 그리지 않아도 차·건물이 도는 것처럼 보인다.
+
+- 시작 값: 판 간격 1픽셀, 세로 눌림 0.75, 판 수는 투박한 그림 15~20장·세밀한 그림 26~44장.
+- 외곽선은 다 쌓은 뒤 한 번만 긋는다. 앞뒤 순서는 판마다가 아니라 물체가 땅에 닿는 점으로 정한다.
+- 돌지 않는 것은 한 장으로 구워 둔다. 수백 개가 돌면 각도별로 미리 굽는다. 시점이 자유로운 게임에는 맞지 않는다.
+
 ## 출처
 
 - 카메라 이름: Itay Keren, 「Scroll Back: The Theory and Practice of Cameras in Side-Scrollers」(GDC 2015) — 여섯 이름과 뜻을 2026-12-24 원문에서 확인. https://docs.google.com/document/d/1iNSQIyNpVGHeak6isbP6AHdHD50gs8MNXF1GCf08efg/pub · 알게 된 글: 인스타 ai.forge.kr `DhS4eKXz8CK`
 - 엔진 설정 이름: godotengine/godot `Camera2D.xml`, phaserjs/phaser `Camera.js` 를 2026-12-24 확인. 「뺄 때·주의」의 일부와 비스듬히 보는 게임 추천은 이 스킬의 판단이다.
 - 타격감 이름 9개·그림체: 인스타 bamdalbear `DheRbbmomxm` `DhYTV9Xo5b1` `DhasZB8ozoq` `DhhJtQQI5r2`, lazy_owen `DhfVw6jsxY4`(2026-12-25~29) — 올린 사람 말. 엔진 이름은 godotengine/godot 클래스 문서와 mrdoob/three.js 소스에서 2026-12-30 확인. 넣는 순서와 「뺄 때·주의」는 이 스킬의 판단이다.
 - 0.14초·이펙트: 인스타 _choosit `DfLxPTZktTH` `DgPWnjuFUos`(patch-gg/pixelfx 를 써 본 글) — 올린 사람 말, 직접 재지 않음.
+- sprite stacking: `danielwh2/ply2d`(MIT) 스킬 문서에서 2027-01-02 확인. 수치는 저장소가 적은 값이고 직접 재지 않았다.

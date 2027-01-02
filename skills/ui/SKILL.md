@@ -13,8 +13,8 @@ description: |
   화면 글·숫자가 내용을 이해한 것처럼 읽히는지 보는 의미 패스, 구현 전 Chrome modern-web-guidance 검색도 맡는다.
   MengTo/Skills의 design-taste-frontend를 이식·일반화. dev:build의 BUILD·REVIEW가 참조.
 metadata:
-  version: "0.11.1"
-  updated: "2026-12-24"
+  version: "0.11.2"
+  updated: "2027-01-02"
 ---
 
 # Frontend Design Taste (프론트엔드 디자인 취향)
@@ -173,6 +173,7 @@ node "${CLAUDE_PLUGIN_ROOT}/skills/ui/scripts/ui-check.mjs" http://localhost:517
 ```
 - **실패**: `h-scroll`(폰 가로 스크롤) · `overlap`(글자 겹침) · `clipped`(말줄임 없이 잘린 글자) · `near-aligned`(시작선 1~4px 어긋남) · `unit-wrapped`(숫자와 단위가 두 줄) · `layout-shift`(그려진 뒤 밀림, CLS > 0.1) · `font-sizes` 8종 이상.
   **경고**: `font-sizes` 6~7종 · `start-lines`(패널당 시작선 4개 이상) · `uneven-inset`(버튼 좌우 여백 다름) · `mixed-icons`(속 찬 아이콘·선 아이콘 섞임).
+- 스크롤로 장면이 바뀌는 페이지는 전체 한 장 사진으로 고장이 안 보인다. 1440·390 폭에서 스크롤 0·25·50·75·100% 지점을 각각 찍는다. 고정된 구간 안에서 이웃한 두 장이 같으면 장면이 멈춘 것인지 본다.
 - 일부러 그런 줄이라고 생각되면 그림을 다시 본다. 그래도 맞으면 그 요소에 `data-ui-check-ignore`를 달고, 끝 보고에 그 줄과 이유를 적는다. 요소를 숨기거나 지워 줄을 없애지 않는다.
 - 통과는 필요조건일 뿐이다. 스크린샷(`shots/*-1440.png`, `*-390.png`)은 여전히 Read로 열어 아래 항목을 본다.
 - 랜딩의 일부러 잘라 보인 제품 그림은 `--ignore '<그 그림 선택자>'`로 뺀다(공개 사이트 측정에서 실패는 이것뿐이었다 — 2026-11-04, 업무 화면 6개는 실패 0).
@@ -276,7 +277,7 @@ godot --path <프로젝트> --script "${CLAUDE_PLUGIN_ROOT}/skills/ui/scripts/go
 - `references/patterns/sources.md` — 무료 UI 레퍼런스 출처(실제 화면 갤러리·디자인 시스템·MCP)와 약관·라이선스. 레퍼런스를 찾을 때 읽는다.
 - `references/official-guides.md` — Anthropic 공식 프론트엔드·디자인 권장과 dev:ui 대조·충돌 판정. 규칙을 바꿀 때 읽는다.
 - `references/motion.md` — MOTION dial별 모션 수치·reduced-motion·모션 그래픽(코드로 프레임 렌더) 범위. 애니메이션을 넣을 때 읽는다.
-- `dev:names` — 부품·화면 목록·효과·차트의 이름 사전. 「이런 거 뭐라고 해」거나 무엇을 넣을지 고를 때 읽는다. 규칙·수치는 이 스킬이 이긴다.
+- `dev:names` — 부품·화면 목록·효과·차트의 이름 사전과 모아 둔 도구 표(`references/tools.md`). 「이런 거 뭐라고 해」거나 무엇을 넣을지 고를 때 읽는다. 규칙·수치는 이 스킬이 이긴다.
 - `references/godot-mobile.md` — Godot 모바일 게임 UI 규칙·SafeArea·확인 절차. Godot 프로젝트에서만 읽는다.
 - `scripts/godot_shots.gd` — Godot 씬을 폰·태블릿 해상도로 찍는 스크립트.
 - `scripts/desk-check.py` — 데스크톱 앱 화면 자동 검사(5절). 고쳤으면 `python -I scripts/desk-check.py --selftest` 가 통과해야 한다. 검사를 더하면 selftest 의 나쁜 견본에 그 결함을 하나 넣는다.

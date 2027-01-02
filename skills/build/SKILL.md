@@ -8,8 +8,8 @@ description: |
   도메인을 모르는 새 서비스는 먼저 dev:design.
 argument-hint: "[요청 한 문장 또는 단계명]"
 metadata:
-  version: "0.13.4"
-  updated: "2026-12-30"
+  version: "0.13.5"
+  updated: "2027-01-02"
 ---
 
 # dev:build
@@ -134,7 +134,7 @@ SPEC.md와 tasks.md가 진실원이고, 구현은 새 세션에서 그 파일을
 - `references/skill-routing.md` — ponytail 배선과 스킬 간 충돌 우선순위. 설치 스킬이 바뀌었을 때 읽는다.
 - `references/anti-patterns.md` — 거짓 진척·프론트 slop 체크리스트. REVIEW와 프론트 작업 때 읽는다.
 - `references/reverse-engineering.md` — 남의 앱·웹 동작 파악: 관문(robots·약관·봇 차단 → 허용·애매·금지) → 공유 URL·사용자가 연 페이지 읽기 → 필요할 때만 REA. 실행 파일 역공학을 서브에이전트에 맡기는 법(3-3). EXPLORE에서 외부 서비스 데이터·원작 실행 파일 동작이 필요할 때 읽는다.
-- `dev:names` — 분야별 이름 사전(게임 카메라·타격감·그림체, 서버·DB·화면 코드, 화면 부품·앱 화면 목록, 움직임, 차트·발표·보고서, 분석 틀). 막연한 주문을 정확한 이름으로 바꿀 때 읽는다.
+- `dev:names` — 분야별 이름 사전(게임 카메라·타격감·그림체, 서버·DB·화면 코드, 화면 부품·앱 화면 목록, 움직임, 차트·발표·보고서, 분석 틀)과 모아 둔 도구 표(`references/tools.md`). 막연한 주문을 정확한 이름으로 바꾸거나, 가진 도구로 모자라 쓸 만한 도구를 찾을 때 읽는다.
 - `references/game-port.md` — PC 게임 → 모바일 이식 노하우(LOD·메이플): 순서·정답지·서버 권위 예측·시험 층·모바일 조작·운영·시행착오 표. 원작이 동작 명세인 프로젝트를 시작하거나 막혔을 때 읽는다.
 - `scripts/bug_odds.py` — 리팩토링 경로의 버그 확률 재기(변이 놓친 비율). 시험 `scripts/test_bug_odds.py`.
 - `references/evidence.md` — 규칙별 출처. 규칙을 바꿀 때 읽는다.

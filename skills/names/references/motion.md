@@ -36,6 +36,16 @@
 
 「지금 화면은 그대로 두고 움직임만 더해 줘. 탭 밑줄이 새 탭으로 미끄러지게(tab underline slide). 동작 줄이기를 켠 사람에게는 끄고.」 한 번에 하나씩 넣고 눌러 본다.
 
+## 스크롤로 넘기는 영상 (scroll film)
+
+- `<video>`의 `currentTime`을 바꾸면 끊긴다. 낱장 그림으로 뽑아 canvas에 그린다. 시작 값은 12~20초를 초당 24장, 장당 15~40KB.
+- 스크롤과 영상 시간을 똑같이 맞추지 않는다. 글을 읽는 구간은 멈추고(hold) 그 사이만 지나가게 한다.
+
+## 설명 영상의 그림 방식 이름
+
+종이 오려 붙이기 paper collage · 거친 옛 게임풍 low-poly · 블록 쌓기 voxel build · 분해해 이름 붙이기 breakdown · 선이 그려지는 지도 map route · 졸라맨 stick figure. 게임·회사·채널 이름 대신 이 말로 시킨다.
+
 ## 출처
 
 인스타 _choosit `DgdhphZT3NP`(효과 30개) · leem0gi `DhNXu2oildv` `DhFM6YdtGfk`(인터랙션·움직임, 올린 사람 의견). 원 글에 영어 이름이 없던 것(button press · directional slide · reorder animation · interruptible animation · undo in place · spotlight hover 등)은 흔히 쓰는 말로 붙였다. 「어디에」와 주의는 `dev:ui`에 맞춘 이 스킬의 판단이다.
+scroll film은 `scrolltide/ai-studio-skill`·`Motionsites-AI/claude-skill` 문서, 그림 방식은 `artemnovitckii/claude-animation-skills` README 에서 2027-01-02 확인. 수치는 저장소가 적은 값이다.
